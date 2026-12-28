@@ -1,0 +1,32 @@
+{
+  "promos": [
+    {
+      "code": "WELCOME10",
+      "type": "percent",
+      "value": 10,
+      "minOrder": 50,
+      "description": "10% off orders over $50"
+    },
+    {
+      "code": "INSPECT25",
+      "type": "percent",
+      "value": 25,
+      "minOrder": 0,
+      "description": "DevTools DOM Inspector Reward — 25% off entire cart!"
+    },
+    {
+      "code": "DOMHACKER40",
+      "type": "percent",
+      "value": 40,
+      "minOrder": 100,
+      "description": "Hidden CSS Banner Secret — 40% off orders $100+!"
+    },
+    {
+      "code": "FREESHIP",
+      "type": "fixed",
+      "value": 18,
+      "minOrder": 0,
+      "description": "$18 flat shipping credit"
+    }
+  ]
+}

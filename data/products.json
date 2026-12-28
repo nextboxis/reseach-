@@ -1,0 +1,206 @@
+{
+  "store": "KINETIC // SUPPLY",
+  "version": "2026.4",
+  "currencyBase": "USD",
+  "freeShippingThreshold": 200,
+  "products": [
+    {
+      "id": "ks-kbd-01",
+      "sku": "KS-75-CNC",
+      "name": "Field-75 CNC Mechanical Keyboard",
+      "category": "Keyboards",
+      "price": 229.00,
+      "compareAtPrice": 269.00,
+      "rating": 4.9,
+      "reviews": 184,
+      "stock": 14,
+      "badge": "Flagship",
+      "featured": true,
+      "artwork": "keyboard",
+      "shortDesc": "Gasket-mounted 6063 aluminum 75% keyboard with hot-swap tactile switches and rotary encoder.",
+      "specs": {
+        "Chassis": "CNC 6063 Anodized Aluminum",
+        "Mount": "Poron Gasket + Polycarbonate Plate",
+        "Connectivity": "USB-C Wired / 2.4GHz / BT 5.3",
+        "Firmware": "QMK & VIA Open-Source"
+      },
+      "variants": ["Tactile Panda", "Linear Oil King", "Silent Boba"]
+    },
+    {
+      "id": "ks-aud-02",
+      "sku": "KS-HP-900",
+      "name": "Reference-01 Open-Back Planar Headphones",
+      "category": "Audio",
+      "price": 349.00,
+      "compareAtPrice": null,
+      "rating": 4.8,
+      "reviews": 97,
+      "stock": 6,
+      "badge": "Studio Grade",
+      "featured": true,
+      "artwork": "headphones",
+      "shortDesc": "98mm ultra-thin planar magnetic drivers tuned for flat studio mastering and spatial imaging.",
+      "specs": {
+        "Driver": "98mm Planar Magnetic",
+        "Impedance": "32 Ohms",
+        "Frequency": "10 Hz – 48,000 Hz",
+        "Weight": "365g Magnesium Yoke"
+      },
+      "variants": ["Matte Carbon", "Raw Titanium"]
+    },
+    {
+      "id": "ks-aud-03",
+      "sku": "KS-DAC-R2",
+      "name": "Dial-DAC R2 Desktop Amp & Preamp",
+      "category": "Audio",
+      "price": 179.00,
+      "compareAtPrice": 199.00,
+      "rating": 4.7,
+      "reviews": 142,
+      "stock": 3,
+      "badge": "Low Stock",
+      "featured": false,
+      "artwork": "dac",
+      "shortDesc": "Precision stepped-attenuator desktop DAC/Amp with 64-LED level ring and balanced 4.4mm output.",
+      "specs": {
+        "Chipset": "ESS Sabre ES9039Q2M",
+        "Output Power": "1,800mW @ 32 Ohms",
+        "Inputs": "USB-C, Optical TOSLINK",
+        "SNR": "126 dB A-Weighted"
+      },
+      "variants": ["Anodized Black", "Bead-Blasted Silver"]
+    },
+    {
+      "id": "ks-lgt-04",
+      "sku": "KS-LMP-ARC",
+      "name": "LumenBar Pro Asymmetric Monitor Light",
+      "category": "Lighting",
+      "price": 119.00,
+      "compareAtPrice": null,
+      "rating": 4.9,
+      "reviews": 310,
+      "stock": 28,
+      "badge": "Best Seller",
+      "featured": false,
+      "artwork": "lamp",
+      "shortDesc": "Zero-glare optical asymmetrical beam with wireless desktop puck for stepless CCT & dimming.",
+      "specs": {
+        "CRI Rating": "Ra > 97 Full Spectrum",
+        "Color Temp": "2700K – 6500K Stepless",
+        "Control": "2.4GHz Wireless Aluminum Puck",
+        "Illuminance": "1,100 Lux Center Peak"
+      },
+      "variants": ["Space Gray", "Warm Silver"]
+    },
+    {
+      "id": "ks-acc-05",
+      "sku": "KS-TRK-01",
+      "name": "Orbit-55 Ceramic Bearing Trackball",
+      "category": "Accessories",
+      "price": 139.00,
+      "compareAtPrice": 159.00,
+      "rating": 4.6,
+      "reviews": 64,
+      "stock": 11,
+      "badge": "Ergonomic",
+      "featured": false,
+      "artwork": "trackball",
+      "shortDesc": "55mm dense phenolic resin sphere riding on Zirconia ceramic bearings with dual scroll rings.",
+      "specs": {
+        "Sensor": "PixArt PMW3389 Optical",
+        "Bearings": "3x 2.5mm ZrO2 Ceramic",
+        "Polling Rate": "1,000 Hz Native USB",
+        "Switches": "Omron Japanese Optical"
+      },
+      "variants": ["Vermilion Ball", "Obsidian Ball"]
+    },
+    {
+      "id": "ks-kbd-06",
+      "sku": "KS-PAD-12",
+      "name": "MacroGrid-12 Programmable OLED Pad",
+      "category": "Keyboards",
+      "price": 89.00,
+      "compareAtPrice": null,
+      "rating": 4.8,
+      "reviews": 119,
+      "stock": 22,
+      "badge": null,
+      "featured": false,
+      "artwork": "macropad",
+      "shortDesc": "12 hot-swap keys, dual knurled aluminum encoders, and crisp 128x64 status OLED for DevTools shortcuts.",
+      "specs": {
+        "Keys": "12 Hot-Swap + 2 Push Encoders",
+        "Display": "0.96-inch High-Contrast OLED",
+        "Layers": "8 Dynamic VIA Layers",
+        "Case": "Stacked Acrylic & Brass Weight"
+      },
+      "variants": ["Black / Brass", "Clear Frosted"]
+    },
+    {
+      "id": "ks-aud-07",
+      "sku": "KS-MIC-XLR",
+      "name": "VoxCast Dynamic Broadcast Microphone",
+      "category": "Audio",
+      "price": 199.00,
+      "compareAtPrice": 229.00,
+      "rating": 4.7,
+      "reviews": 88,
+      "stock": 0,
+      "badge": "Sold Out",
+      "featured": false,
+      "artwork": "microphone",
+      "shortDesc": "Cardioid dynamic capsule with internal shock suspension and hybrid USB-C / XLR studio output.",
+      "specs": {
+        "Capsule": "Dynamic Neodymium Cardioid",
+        "Bit Depth": "24-bit / 96kHz Internal ADC",
+        "Outputs": "Balanced XLR + USB-C DSP",
+        "Filter": "Hardware 80Hz High-Pass Switch"
+      },
+      "variants": ["Studio Black"]
+    },
+    {
+      "id": "ks-acc-08",
+      "sku": "KS-CBL-2M",
+      "name": "Coiled LEMO-Style Aviator USB-C Cable",
+      "category": "Accessories",
+      "price": 54.00,
+      "compareAtPrice": null,
+      "rating": 4.9,
+      "reviews": 253,
+      "stock": 45,
+      "badge": null,
+      "featured": false,
+      "artwork": "cable",
+      "shortDesc": "Double-sleeved Techflex + Paracord coiled keyboard cable with CNC push-pull quick detach.",
+      "specs": {
+        "Connector": "5-Pin Push-Pull Chrome Brass",
+        "Coil Length": "16cm Tightly Reversed Coil",
+        "Total Reach": "1.8 Meters Straight Lead",
+        "Shielding": "Triple Foil + Braided Copper"
+      },
+      "variants": ["Signal Vermilion", "Carbon Black", "Arctic White"]
+    },
+    {
+      "id": "ks-lgt-09",
+      "sku": "KS-LMP-DSK",
+      "name": "Draftsman Articulated Task Lamp",
+      "category": "Lighting",
+      "price": 164.00,
+      "compareAtPrice": 185.00,
+      "rating": 4.8,
+      "reviews": 73,
+      "stock": 2,
+      "badge": "Low Stock",
+      "featured": false,
+      "artwork": "desklamp",
+      "shortDesc": "Counterbalanced three-axis machined arm with rotary brass dimmer knob and edge-clamp mount.",
+      "specs": {
+        "Reach": "820mm 3-Axis Spring Arm",
+        "Lumens": "950 lm Diffused Array",
+        "Mount": "Heavy-Duty 65mm Desk Clamp",
+        "Finish": "Powder-Coated Matte Finish"
+      },
+      "variants": ["Archival Cream", "Industrial Graphite"]
+    }
+  ]
+}

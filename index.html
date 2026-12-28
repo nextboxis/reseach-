@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KINETIC // SUPPLY — Precision desk hardware e-commerce storefront built for practicing Browser DevTools (Elements, CSS Grid, Console, Network, Sources, and Storage).">
+  <title>KINETIC // SUPPLY — Precision Desk Hardware &amp; DevTools Sandbox</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- =====================================================================
+       [DEVTOOLS MISSION #1 SECRET]
+       Awesome job inspecting the DOM in the Elements panel!
+       Use secret promo code: INSPECT25 in your shopping cart for 25% OFF.
+       Want 40% OFF? Find #secret-flash-banner right below and disable `display: none`!
+       ===================================================================== -->
+
+  <a href="#main-content" class="skip-link">Skip to product catalog</a>
+
+  <!-- Hidden Flash Sale Banner (DevTools Mission #1B: Unhide via Elements -> Styles) -->
+  <div id="secret-flash-banner" class="secret-flash-banner" role="region" aria-label="Hidden Flash Offer">
+    <div class="container secret-flash-inner">
+      <span class="mono-tag">DEVTOOLS CSS OVERRIDE UNLOCKED</span>
+      <p>You disabled <code>display: none</code>! Apply code <strong id="secret-dom-code">DOMHACKER40</strong> for 40% off orders over $100.</p>
+      <button type="button" id="copy-secret-code-btn" class="btn btn-sm btn-outline-light">Apply Code to Cart</button>
+    </div>
+  </div>
+
+  <!-- Top Telemetry & Announcement Strip -->
+  <div class="announcement-bar">
+    <div class="container announcement-inner">
+      <p class="announcement-copy">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>FREE EXPRESS SHIPPING OVER $200 &bull; NEW USER CODE: <strong>WELCOME10</strong></span>
+      </p>
+      <div class="telemetry-readout" aria-live="polite">
+        <span id="network-status-pill" class="telemetry-pill" title="Last fetch() status — inspect in DevTools Network tab">
+          NET: STANDBY
+        </span>
+        <span class="telemetry-divider" aria-hidden="true">|</span>
+        <span class="telemetry-hint">Press <kbd>F12</kbd> to open DevTools</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Primary Site Header -->
+  <header class="site-header" role="banner">
+    <div class="container header-grid">
+      <a href="./index.html" class="brand-logo" aria-label="Kinetic Supply Home">
+        <span class="brand-mark" aria-hidden="true">K//S</span>
+        <span class="brand-text">
+          <span class="brand-name">KINETIC//SUPPLY</span>
+          <span class="brand-sub">PRECISION DESK INSTRUMENTS</span>
+        </span>
+      </a>
+
+      <form id="search-form" class="search-bar" role="search">
+        <label for="search-input" class="sr-only">Search catalog by product name, category, or SKU</label>
+        <svg class="search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="8.5" cy="8.5" r="5.5"></circle>
+          <line x1="12.5" y1="12.5" x2="17" y2="17"></line>
+        </svg>
+        <input
+          type="search"
+          id="search-input"
+          name="q"
+          placeholder="Search gear, SKU (e.g. KS-75), planar, switches..."
+          autocomplete="off"
+        >
+        <button type="button" id="clear-search-btn" class="clear-search-btn" hidden aria-label="Clear search query">&times;</button>
+      </form>
+
+      <nav class="header-controls" aria-label="Store utilities">
+        <div class="currency-control">
+          <label for="currency-select" class="sr-only">Select store currency</label>
+          <select id="currency-select" class="control-select" title="Writes kinetic_currency cookie (check Application -> Cookies)">
+            <option value="USD">USD ($)</option>
+            <option value="EUR">EUR (&euro;)</option>
+            <option value="INR">INR (&#8377;)</option>
+          </select>
+        </div>
+
+        <button
+          type="button"
+          id="theme-toggle-btn"
+          class="icon-btn"
+          aria-label="Switch color theme"
+          title="Toggle Light/Dark theme (inspect [data-theme] &amp; localStorage)"
+        >
+          <span id="theme-icon-label" class="mono-xs">DARK</span>
+        </button>
+
+        <button
+          type="button"
+          id="wishlist-filter-btn"
+          class="icon-btn"
+          aria-pressed="false"
+          title="Filter by saved wishlist items"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <path d="M12 20.5s-7.5-4.6-9.5-9.3A5.4 5.4 0 0 1 12 6a5.4 5.4 0 0 1 9.5 5.2c-2 4.7-9.5 9.3-9.5 9.3z"></path>
+          </svg>
+          <span class="sr-only">Wishlist items:</span>
+          <span id="wishlist-count-badge" class="count-badge">0</span>
+        </button>
+
+        <button
+          type="button"
+          id="devtools-lab-btn"
+          class="btn-lab"
+          aria-expanded="false"
+          aria-controls="devtools-lab-drawer"
+        >
+          <span class="lab-indicator" aria-hidden="true"></span>
+          <span>DevTools Lab</span>
+          <span class="lab-pill">8</span>
+        </button>
+
+        <button
+          type="button"
+          id="cart-open-btn"
+          class="btn-cart"
+          aria-expanded="false"
+          aria-controls="cart-drawer"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <path d="M6 6h15l-1.5 9h-12z"></path>
+            <circle cx="9" cy="20" r="1.5"></circle>
+            <circle cx="18" cy="20" r="1.5"></circle>
+            <path d="M6 6L5 3H2"></path>
+          </svg>
+          <span id="header-cart-total" class="cart-total-chip">$0.00</span>
+          <span id="cart-count-badge" class="count-badge accent-badge">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Editorial Hero Section -->
+  <section class="hero-band" aria-labelledby="hero-heading">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">BATCH 04 // TACTILE WORKSTATION HARDWARE</p>
+        <h1 id="hero-heading">Precision tools engineered for builders &amp; debuggers.</h1>
+        <p class="hero-lead">
+          Machined aluminum keyboards, planar studio reference monitors, and calibrated lighting—built inside a real HTML, CSS &amp; JavaScript storefront designed for mastering Browser DevTools.
+        </p>
+        <div class="hero-actions">
+          <button type="button" id="hero-shop-featured-btn" class="btn btn-primary">
+            Inspect Flagship Field-75
+          </button>
+          <button type="button" id="hero-open-lab-btn" class="btn btn-secondary">
+            Launch DevTools Missions (8)
+          </button>
+        </div>
+        <dl class="hero-metrics">
+          <div>
+            <dt>DOM &amp; CSS</dt>
+            <dd>Semantic Grid + Custom Tokens</dd>
+          </div>
+          <div>
+            <dt>Network I/O</dt>
+            <dd>Live JSON <code>fetch()</code> &amp; Status Codes</dd>
+          </div>
+          <div>
+            <dt>Storage &amp; Debug</dt>
+            <dd>Local, Session, Cookies &amp; Breakpoints</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="hero-blueprint-card" data-product-highlight="ks-kbd-01">
+        <div class="blueprint-top">
+          <span class="mono-tag">SCHEMATIC // KS-75-CNC</span>
+          <span class="stock-pill in-stock">IN STOCK &bull; 14 UNITS</span>
+        </div>
+        <div id="hero-schematic-art" class="blueprint-stage" aria-hidden="true">
+          <!-- Populated with crisp SVG technical keyboard schematic -->
+        </div>
+        <div class="blueprint-footer">
+          <div>
+            <h2 class="blueprint-title">Field-75 CNC Mechanical Keyboard</h2>
+            <p class="blueprint-specs">6063 Anodized Aluminum &bull; Gasket Mount &bull; QMK/VIA</p>
+          </div>
+          <button type="button" class="btn btn-sm btn-outline" data-quick-view="ks-kbd-01">
+            Specs &rarr;
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Storefront Content Shell -->
+  <div class="container store-shell">
+    <!-- Sidebar Filters -->
+    <aside class="filters-sidebar" aria-label="Product Filters">
+      <div class="sidebar-block">
+        <div class="sidebar-header">
+          <h2 class="sidebar-title">Categories</h2>
+          <button type="button" id="reset-filters-btn" class="link-btn">Reset all</button>
+        </div>
+        <ul id="category-nav" class="category-list" role="list">
+          <li>
+            <button type="button" class="category-btn active" data-category="All">
+              <span>All Instruments</span>
+              <span class="cat-count" data-count-for="All">9</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="category-btn" data-category="Keyboards">
+              <span>Keyboards &amp; Pads</span>
+              <span class="cat-count" data-count-for="Keyboards">2</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="category-btn" data-category="Audio">
+              <span>Reference Audio</span>
+              <span class="cat-count" data-count-for="Audio">3</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="category-btn" data-category="Lighting">
+              <span>Task Lighting</span>
+              <span class="cat-count" data-count-for="Lighting">2</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="category-btn" data-category="Accessories">
+              <span>Cables &amp; Input</span>
+              <span class="cat-count" data-count-for="Accessories">2</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <fieldset class="sidebar-block">
+        <legend class="sidebar-title">Max Base Price (USD)</legend>
+        <div class="range-row">
+          <label for="price-range-input" class="mono-xs">Up to</label>
+          <output id="price-range-output" for="price-range-input" class="mono-price">$350</output>
+        </div>
+        <input
+          type="range"
+          id="price-range-input"
+          min="50"
+          max="350"
+          step="10"
+          value="350"
+        >
+        <div class="range-labels mono-xs">
+          <span>$50</span>
+          <span>$200</span>
+          <span>$350</span>
+        </div>
+      </fieldset>
+
+      <fieldset class="sidebar-block">
+        <legend class="sidebar-title">Availability</legend>
+        <label class="checkbox-row" for="in-stock-only">
+          <input type="checkbox" id="in-stock-only">
+          <span>In-stock hardware only</span>
+        </label>
+      </fieldset>
+
+      <div id="recently-viewed-box" class="sidebar-block" hidden>
+        <h2 class="sidebar-title">Recently Inspected</h2>
+        <p class="sidebar-caption">Stored in <code>sessionStorage</code></p>
+        <ul id="recently-viewed-list" class="recent-list" role="list"></ul>
+      </div>
+    </aside>
+
+    <!-- Main Product Catalog -->
+    <main id="main-content" class="catalog-main">
+      <div class="catalog-toolbar">
+        <div class="results-meta">
+          <p id="results-count-text" class="results-count">Loading catalog...</p>
+          <div id="active-filter-chips" class="filter-chips" aria-label="Active filters"></div>
+        </div>
+
+        <div class="toolbar-actions">
+          <button
+            type="button"
+            id="reload-catalog-btn"
+            class="btn btn-sm btn-outline"
+            title="Triggers a fresh GET request to ./data/products.json (observe in Network tab)"
+          >
+            &#8635; Fetch JSON
+          </button>
+
+          <div class="sort-control">
+            <label for="sort-select" class="mono-xs">SORT:</label>
+            <select id="sort-select" class="control-select">
+              <option value="featured">Featured Spec</option>
+              <option value="price-asc">Price: Low &rarr; High</option>
+              <option value="price-desc">Price: High &rarr; Low</option>
+              <option value="rating-desc">Highest Rated</option>
+              <option value="name-asc">Name: A &rarr; Z</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Cards Grid (Inspect CSS Grid here!) -->
+      <section id="product-grid" class="product-grid" aria-label="Products" aria-live="polite">
+        <!-- Rendered dynamically by app.js from ./data/products.json -->
+      </section>
+
+      <!-- Empty Filter State -->
+      <div id="empty-state" class="empty-state" hidden>
+        <p class="mono-tag">ZERO MATCHES RETURNED</p>
+        <h2>No hardware matches your active filters.</h2>
+        <p>Adjust your maximum price slider, clear the search query, or reset category filters.</p>
+        <button type="button" id="empty-reset-btn" class="btn btn-primary">Reset All Filters</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Quick-View Technical Specs Modal -->
+  <dialog id="quick-view-modal" class="quick-modal" aria-labelledby="modal-product-title">
+    <div class="modal-shell">
+      <div class="modal-topbar">
+        <span id="modal-product-sku" class="mono-tag">SKU</span>
+        <button type="button" id="modal-close-btn" class="icon-btn" aria-label="Close product details">&times;</button>
+      </div>
+      <div id="modal-content" class="modal-body">
+        <!-- Dynamically populated -->
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Shared Drawer Backdrop -->
+  <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+
+  <!-- Slide-Over Shopping Cart & Checkout Drawer -->
+  <aside id="cart-drawer" class="drawer cart-drawer" aria-label="Shopping Cart" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <h2 class="drawer-title">Workspace Cart</h2>
+        <p class="drawer-subtitle">Persisted in <code>localStorage["kinetic_cart"]</code></p>
+      </div>
+      <div class="drawer-header-actions">
+        <button type="button" id="clear-cart-btn" class="link-btn">Clear</button>
+        <button type="button" id="cart-close-btn" class="icon-btn" aria-label="Close cart">&times;</button>
+      </div>
+    </div>
+
+    <!-- Active Bug Warning Banner (Visible only when Mission #5 Bug Mode is ON) -->
+    <div id="cart-bug-banner" class="bug-alert-banner" hidden>
+      <strong>BUG MODE ACTIVE:</strong> String concatenation bug injected into <code>calculateCartTotals()</code>! Open <strong>Sources &rarr; app.js</strong> and set a breakpoint to inspect why totals look huge.
+    </div>
+
+    <!-- Free Shipping Meter -->
+    <div class="shipping-meter">
+      <p id="shipping-progress-text" class="mono-xs">Add $200.00 more for FREE express shipping</p>
+      <div class="meter-track">
+        <div id="shipping-progress-fill" class="meter-fill" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div class="drawer-scroll">
+      <div id="cart-empty-msg" class="cart-empty">
+        <p class="mono-tag">CART_EMPTY</p>
+        <p>Your workspace build is empty. Add hardware from the catalog to inspect DOM updates and storage persistence.</p>
+      </div>
+
+      <ul id="cart-items-list" class="cart-items-list" role="list"></ul>
+
+      <!-- Promo Code Form (Triggers fetch to ./data/promos.json) -->
+      <form id="promo-form" class="promo-box">
+        <label for="promo-input" class="mono-xs">PROMO CODE (Try <code>WELCOME10</code> or inspect DOM for secrets)</label>
+        <div class="promo-input-row">
+          <input type="text" id="promo-input" placeholder="Enter code..." autocomplete="off">
+          <button type="submit" id="promo-apply-btn" class="btn btn-sm btn-secondary">Apply</button>
+        </div>
+        <p id="promo-feedback" class="promo-feedback" aria-live="polite"></p>
+      </form>
+
+      <!-- Totals Breakdown -->
+      <dl class="cart-summary">
+        <div class="summary-row">
+          <dt>Subtotal</dt>
+          <dd id="summary-subtotal">$0.00</dd>
+        </div>
+        <div id="summary-discount-row" class="summary-row discount-row" hidden>
+          <dt>Promo Discount (<span id="summary-promo-code"></span>)</dt>
+          <dd id="summary-discount">-$0.00</dd>
+        </div>
+        <div class="summary-row">
+          <dt>Express Shipping</dt>
+          <dd id="summary-shipping">$0.00</dd>
+        </div>
+        <div class="summary-row">
+          <dt>Estimated Tax (8%)</dt>
+          <dd id="summary-tax">$0.00</dd>
+        </div>
+        <div class="summary-row summary-total">
+          <dt>Total</dt>
+          <dd id="summary-total">$0.00</dd>
+        </div>
+      </dl>
+
+      <!-- Checkout Accordion -->
+      <div class="checkout-section">
+        <button type="button" id="toggle-checkout-btn" class="btn btn-primary btn-block" disabled>
+          Proceed to Checkout
+        </button>
+
+        <form id="checkout-form" class="checkout-form" hidden novalidate>
+          <h3 class="checkout-heading">Express Dispatch Details</h3>
+
+          <div class="form-field">
+            <label for="cust-name">Full Name</label>
+            <input type="text" id="cust-name" name="fullName" required placeholder="Ada Lovelace">
+          </div>
+
+          <div class="form-field">
+            <label for="cust-email">Dispatch Email</label>
+            <input type="email" id="cust-email" name="email" required placeholder="ada@analytical.engine">
+          </div>
+
+          <div class="form-field">
+            <label for="cust-address">Street Address &amp; City</label>
+            <input type="text" id="cust-address" name="address" required placeholder="42 Circuit Way, Sector 7">
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="cust-shipping-method">Carrier Tier</label>
+              <select id="cust-shipping-method" name="carrier">
+                <option value="standard">Standard Courier</option>
+                <option value="priority">Priority Air (+$12)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="cust-card">Test Card (Last 4)</label>
+              <input type="text" id="cust-card" name="cardLast4" maxlength="4" pattern="[0-9]{4}" required placeholder="4242">
+            </div>
+          </div>
+
+          <p id="checkout-error-msg" class="form-error" hidden role="alert"></p>
+
+          <button type="submit" id="place-order-btn" class="btn btn-primary btn-block">
+            Authorize &amp; Transmit Order
+          </button>
+        </form>
+
+        <!-- Order Confirmation Receipt -->
+        <div id="order-receipt-box" class="order-receipt" hidden></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Interactive DevTools Practice Lab Drawer -->
+  <aside id="devtools-lab-drawer" class="drawer lab-drawer" aria-label="Browser DevTools Learning Lab" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <span class="mono-tag">INTERACTIVE PRACTICE SANDBOX</span>
+        <h2 class="drawer-title">Browser DevTools Lab</h2>
+      </div>
+      <button type="button" id="lab-close-btn" class="icon-btn" aria-label="Close DevTools Lab">&times;</button>
+    </div>
+
+    <div class="lab-progress-bar">
+      <div class="lab-progress-meta">
+        <span>Open DevTools: <kbd>F12</kbd> or <kbd>Ctrl+Shift+I</kbd> (<kbd>Cmd+Opt+I</kbd>)</span>
+        <strong id="lab-completed-count">0 / 8 Completed</strong>
+      </div>
+    </div>
+
+    <div class="drawer-scroll lab-missions">
+      <!-- Mission 1 -->
+      <article class="mission-card">
+        <div class="mission-top">
+          <label class="mission-check">
+            <input type="checkbox" data-mission-id="m1">
+            <span class="mono-tag">01 // ELEMENTS &amp; DOM</span>
+          </label>
+          <span class="mission-panel-tag">Elements Tab</span>
+        </div>
+        <h3>Hunt Hidden DOM Promo Codes</h3>
+        <p>Right-click anywhere &rarr; <strong>Inspect</strong>. Look near the top of <code>&lt;body&gt;</code> for an HTML comment secret (25% off), then select <code>#secret-flash-banner</code> and uncheck <code>display: none</code> in <strong>Styles</strong> for a 40% off code!</p>
+      </article>
+
+      <!-- Mission 2 -->
+      <article class="mission-card">
+        <div class="mission-top">
+          <label class="mission-check">
+            <input type="checkbox" data-mission-id="m2">
+            <span class="mono-tag">02 // CSS GRID, VARIABLES &amp; :HOV</span>
+          </label>
+          <span class="mission-panel-tag">Styles / Computed</span>
+        </div>
+        <h3>Live-Edit CSS Tokens &amp; Grid Overlay</h3>
+        <p>Inspect <code>#product-grid</code> and click the <code>grid</code> badge in the DOM tree to visualize CSS Grid tracks. Select <code>&lt;html&gt;</code> and edit <code>--accent</code> in Styles, or click <code>:hov</code> &rarr; check <code>:hover</code> on any <code>.product-card</code>.</p>
+        <div class="mission-actions">
+          <button type="button" id="lab-highlight-box-btn" class="btn btn-sm btn-outline">
+            Toggle Box-Model X-Ray
+          </button>
+        </div>
+      </article>
+
+      <!-- Mission 3 -->
+      <article class="mission-card">
+        <div class="mission-top">
+          <label class="mission-check">
+            <input type="checkbox" data-mission-id="m3">
+            <span class="mono-tag">03 // CONSOLE API</span>
+          </label>
+          <span class="mission-panel-tag">Console Tab</span>
+        </div>
+        <h3>Structured Logs &amp; <code>kineticDebug</code></h3>
+        <p>Open the <strong>Console</strong> tab. Click the buttons below, or type <code>kineticDebug.help()</code> and <code>kineticDebug.giveFreebie()</code> directly in the Console prompt!</p>
+        <div class="mission-actions">
+          <button type="button" id="lab-log-table-btn" class="btn btn-sm btn-outline">Log <code>console.table()</code></button>
+          <button type="button" id="lab-log-group-btn" class="btn btn-sm btn-outline">Log State Group</button>
+        </div>
+      </article>
+
+      <!-- Mission 4 -->
+      <article class="mission-card">
+        <div class="mission-top">
+          <label class="mission-check">
+            <input type="checkbox" data-mission-id="m4">
+            <span class="mono-tag">04 // NETWORK FETCH &amp; 404</span>
+          </label>
+          <span class="mission-panel-tag">Network &rarr; Fetch/XHR</span>
+        </div>
+        <h3>Inspect HTTP 200 Payloads vs. 404 Failures</h3>
+        <p>Open <strong>Network</strong> (filter by <em>Fetch/XHR</em>). Trigger a clean JSON fetch, a simulated POST payload, or an intentional broken <code>404 Not Found</code> endpoint and inspect Headers, Preview, and Timing.</p>
+        <div class="mission-actions">
+          <button type="button" id="lab-net-200-btn" class="btn btn-sm btn-outline">GET 200 OK</button>
+          <button type="button" id="lab-net-post-btn" class="btn btn-sm btn-outline">POST Payload</button>
+          <button type="button" id="lab-net-404-btn" class="btn btn-sm btn-danger-outline">Trigger 404 Error</button>
+        </div>
+      </article>
+
+      <!-- Mission 5 -->
+      <article class="mission-card mission-highlight">
+        <div class="mission-top">
+          <label class="mission-check">
+            <input type="checkbox" data-mission-id="m5">
+            <span class="mono-tag">05 // SOURCES BREAKPOINT BUG HUNT</span>
+          </label>
+          <span class="mission-panel-tag">Sources Tab</span>
+        </div>
+        <h3>Debug the String-Concatenation Cart Bug</h3>
+        <p>Enable the bug toggle below, then add 2 items to your cart—notice the total explodes! Open <strong>Sources &rarr; app.js</strong>, press <kbd>Ctrl+P</kbd> / <kbd>Ctrl+F</kbd> for <code>calculateCartTotals</code>, set a line breakpoint, and check <strong>Scope</strong> variables to see <code>"229" + 179</code> string concatenation in action.</p>
+        <div class="mission-actions">
+          <label class="toggle-switch" for="lab-bug-mode-toggle">
+            <input type="checkbox" id="lab-bug-mode-toggle">
+            <span>Inject Price Calculation Bug</span>
+          </label>
+        </div>
+      </article>
+
+      <!-- Mission 6 -->
+      <article class="mission-card">
+        <div class="mission-top">
+          <label class="mission-check">
+            <input type="checkbox" data-mission-id="m6">
+            <span class="mono-tag">06 // STORAGE &amp; COOKIES</span>
+          </label>
+          <span class="mission-panel-tag">Application Tab</span>
+        </div>
+        <h3>Edit LocalStorage, SessionStorage &amp; Cookies</h3>
+        <p>Open <strong>Application</strong> (or <strong>Storage</strong> in Firefox): inspect <code>kinetic_cart</code> in <strong>Local Storage</strong>, <code>kinetic_recent_views</code> in <strong>Session Storage</strong> (open a Quick View modal first), and <code>kinetic_currency</code> in <strong>Cookies</strong> (change currency in header).</p>
+        <div class="mission-actions">
+          <button type="button" id="lab-dump-storage-btn" class="btn btn-sm btn-outline">Dump All Storage to Console</button>
+        </div>
+      </article>
+
+      <!-- Mission 7 -->
+      <article class="mission-card">
+        <div class="mission-top">
+          <label class="mission-check">
+            <input type="checkbox" data-mission-id="m7">
+            <span class="mono-tag">07 // DOM MUTATION BREAKPOINTS</span>
+          </label>
+          <span class="mission-panel-tag">Elements &rarr; Break On</span>
+        </div>
+        <h3>Catch What Changes the Cart Badge</h3>
+        <p>In <strong>Elements</strong>, inspect <code>#cart-count-badge</code> in the top-right header. Right-click the node &rarr; <strong>Break on &rarr; subtree modifications</strong>. Now click <em>Add to Cart</em> on any product—DevTools pauses on the exact JS line updating <code>textContent</code>!</p>
+      </article>
+
+      <!-- Mission 8 -->
+      <article class="mission-card">
+        <div class="mission-top">
+          <label class="mission-check">
+            <input type="checkbox" data-mission-id="m8">
+            <span class="mono-tag">08 // PERFORMANCE TIMINGS</span>
+          </label>
+          <span class="mission-panel-tag">Performance Tab</span>
+        </div>
+        <h3>Measure Catalog Render Flamechart</h3>
+        <p>Open <strong>Performance</strong>, click Record, hit the benchmark button below, and stop recording. Look under the <strong>Timings</strong> track for <code>kinetic:catalog-benchmark</code>!</p>
+        <div class="mission-actions">
+          <button type="button" id="lab-perf-mark-btn" class="btn btn-sm btn-outline">Run 25x Render Benchmark</button>
+        </div>
+      </article>
+    </div>
+  </aside>
+
+  <!-- Toast Notification Region -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-grid">
+      <div>
+        <p class="brand-name">KINETIC//SUPPLY</p>
+        <p class="footer-note">Built with vanilla Semantic HTML5, CSS Grid &amp; Custom Properties, and ES6+ JavaScript specifically for hands-on Browser DevTools mastery.</p>
+      </div>
+      <div class="footer-shortcuts mono-xs">
+        <span>ELEMENTS: <code>Ctrl+Shift+C</code></span>
+        <span>CONSOLE: <code>Ctrl+Shift+J</code></span>
+        <span>COMMAND MENU: <code>Ctrl+Shift+P</code></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
