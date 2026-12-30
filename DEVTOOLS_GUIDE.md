@@ -106,6 +106,9 @@ Press **`F12`** (or **`Ctrl + Shift + I`**) on `http://127.0.0.1:8080`. Look at 
 - **The DOM (Document Object Model in `Elements`)** = The **cooked meal currently on the table**. After `app.js` fetches `products.json`, JavaScript builds 9 `<article class="product-card">` blocks and plugs them into `#product-grid`.
 - **Rule:** *Right-click -> View Page Source (`Ctrl + U`)* only shows the raw empty `index.html` recipe. *Right-click -> Inspect (`F12` -> `Elements`)* shows the **live DOM** with all 9 products!
 
+![Real-Time Chrome Elements Tab Inspecting Open Quick-View Dialog](./screenshots/09-elements-quick-view-modal.png)
+*Live DOM inspection in `Elements`: Clicking **`Specs`** opens `<dialog id="quick-view-modal" open>` (note Chrome's `top-layer` pill!) and selects `div.modal-shell == $0`, highlighting the exact `718 × 606.28` modal box in blue on the webpage!*
+
 ---
 
 ### Inch-by-Inch Anatomy of One HTML Line in `Elements`
@@ -333,6 +336,9 @@ Look two tabs to the right of `Computed`: **`Event Listeners`**.
   3. Uncheck **`[ ] Ancestors`** at the top of `Event Listeners` *(unchecking `Ancestors` hides generic `document`/`body` listeners so you ONLY see listeners attached directly to THIS button!)*.
   4. Expand **`▶ click`** -> expand **`▶ button#devtools-lab-btn.btn-lab`**.
   * **Instant Reward:** You see `app.js:1218`! Click `app.js:1218` and DevTools takes you straight to the exact `addEventListener("click", ...)` code in `app.js`!
+
+![Real-Time Chrome Event Listeners Tab Tracing Click Handlers](./screenshots/10-event-listeners-and-computed.png)
+*Real-time `Elements -> Event Listeners` sub-tab: Expanding `▼ click` reveals the exact JavaScript file and line numbers (`app.js:1174` and `app.js:1151`) listening for clicks!*
 
 ---
 
@@ -744,6 +750,9 @@ You do **NOT** need to understand 100 charts in `Performance`. Only remember **3
   2. Open the **`Performance`** tab -> click the **`●` Record** circle at top-left.
   3. Click **`Run 25x Render Benchmark`** inside Mission 08 -> immediately click **`Stop`** in `Performance`!
   4. Look for the **`Timings`** lane in the chart -> spot **`kinetic:catalog-benchmark`** (created by `performance.measure(...)` at `app.js:1333`) and zoom in with your mouse wheel to see the yellow JS + purple Layout bursts!
+
+![Real-Time Chrome Performance Metrics and Green Paint-Flashing Rendering Drawer](./screenshots/11-performance-and-rendering.png)
+*Real-time `Performance` (`LCP 1.08 s`, `CLS 0`) + bottom **`Rendering`** drawer (`[x] Paint flashing` checked): Notice the live **neon-green paint rectangles** flashing across the product grid and benchmark button on the left wherever Chrome repaints pixels!*
 
 ---
 
