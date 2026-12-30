@@ -10,13 +10,13 @@ python3 server.py 8080
 
 Then open **`http://127.0.0.1:8080`** in your browser and press **`F12`** (`Ctrl+Shift+I` / `Cmd+Option+I`).
 
-![KINETIC // SUPPLY Storefront Overview](./screenshots/01-storefront-overview.png)
+![KINETIC // SUPPLY with Live Chrome DevTools Open](./screenshots/01-storefront-overview.png)
 
-## Visual Preview (Captured with Playwright)
+## Real-Time Chrome DevTools Screenshots (Captured Live with Playwright)
 
-| DevTools Lab & `404` Network Trigger | Cart, `INSPECT25` Promo & Storage | `Sources` Breakpoint Bug Hunt |
+| `Console` (`console.table` & `$0` Freebie) | `Network` (`Fetch/XHR`, Headers & `404`) | `Sources` (Paused on Breakpoint `app.js:534`) |
 | :---: | :---: | :---: |
-| ![DevTools Lab](./screenshots/05-devtools-lab-and-404.png) | ![Cart & Promo](./screenshots/06-cart-promo-and-checkout.png) | ![Price Bug Mode](./screenshots/07-sources-price-bug-mode.png) |
+| ![Live Console](./screenshots/04-console-table-and-freebie.png) | ![Live Network 404](./screenshots/05-devtools-lab-and-404.png) | ![Live Sources Breakpoint](./screenshots/07-sources-price-bug-mode.png) |
 
 ## Project Structure
 

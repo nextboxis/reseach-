@@ -61,8 +61,8 @@ Before touching buttons, here is the **60-second story** of what Chrome does the
 
 **Aha Moment:** DevTools isn't random tabs! Each tab simply watches **one step** of those 5 steps above.
 
-![KINETIC // SUPPLY Storefront Overview](./screenshots/01-storefront-overview.png)
-*What your practice store looks like at `http://127.0.0.1:8080`: Top green `GET 200 OK` network pill, search bar, currency cookie selector, `DARK` theme toggle, **`DevTools Lab [8]`** drawer button, `Field-75` blueprint hero, category sidebar, and 3-column CSS Grid.*
+![Real-Time Storefront with Chrome DevTools Elements Panel Open](./screenshots/01-storefront-overview.png)
+*Real-time Chrome + DevTools side-by-side (`127.0.0.1:8080`): Storefront on the left, live **`Elements`** + **`Styles`** open on the right showing the green `<!-- [DEVTOOLS MISSION #1 SECRET] ... INSPECT25 -->` comment, `<body> == $0`, `grid`/`flex` pills, and CSS variables!*
 
 ---
 
@@ -105,9 +105,6 @@ Press **`F12`** (or **`Ctrl + Shift + I`**) on `http://127.0.0.1:8080`. Look at 
 - **`index.html` (Your Saved File)** = The **paper recipe** sitting on your hard drive. If you look at `index.html` line 307 in VS Code, `<section id="product-grid">` is **completely empty**!
 - **The DOM (Document Object Model in `Elements`)** = The **cooked meal currently on the table**. After `app.js` fetches `products.json`, JavaScript builds 9 `<article class="product-card">` blocks and plugs them into `#product-grid`.
 - **Rule:** *Right-click -> View Page Source (`Ctrl + U`)* only shows the raw empty `index.html` recipe. *Right-click -> Inspect (`F12` -> `Elements`)* shows the **live DOM** with all 9 products!
-
-![Quick-View Dynamic DOM Modal](./screenshots/04-quick-view-specs-modal.png)
-*Live DOM in action: When you click **`Specs`** on a card, JavaScript injects this `<dialog id="quick-view-modal">` table and variant pills straight into the live DOM (`Elements` tab) and logs it to `sessionStorage`!*
 
 ---
 
@@ -284,8 +281,8 @@ Click `<html lang="en">` -> find `--accent: #D9381E;` (`styles.css:20`) -> click
 - [ ] **4. Freeze `.product-card:hover` (`styles.css:1000`):**
   Select any `<article class="product-card">` -> click **`:hov`** -> check **`[x] :hover`** -> see `.product-card:hover { transform: translateY(-2px); }` appear at the top of `Styles`!
 
-![Unlocked Hidden Banner and Dark Mode](./screenshots/02-secret-banner-dark-mode.png)
-*Visual proof of Steps 1 & 3: Look at the very top bar—unchecking `display: none` on `#secret-flash-banner` reveals the hidden **`DOMHACKER40`** banner, while `data-theme="dark"` flips every `:root` CSS color variable at once!*
+![Live DevTools Styles Override Unlocking Secret Banner in Dark Mode](./screenshots/02-secret-banner-dark-mode.png)
+*Real-time `Elements -> Styles` override: On the right, `<div id="secret-flash-banner"> == $0` is selected with `element.style { display: block; }` crossing out `.secret-flash-banner { ~~display: none;~~ }` (`styles.css:194`)—highlighting the unlocked **`DOMHACKER40`** banner in blue on the left!*
 
 ---
 
@@ -357,8 +354,8 @@ Scroll down inside **`Layout`** to the **Flexbox** list:
 - [ ] Go back to **`Styles`** while `nav.header-controls` is selected -> find `display: flex;` -> click the **tiny 4-box icon** right next to `flex;`.
   * **Instant Reward:** Click the visual alignment icons for `flex-direction`, `justify-content`, and `align-items`—watch the header buttons rearrange live without memorizing which axis is horizontal vs. vertical!
 
-![CSS Grid and Box-Model X-Ray](./screenshots/03-box-model-and-grid-xray.png)
-*Box-Model X-Ray + CSS Grid visual view: Dashed red lines reveal every invisible HTML box, while the green inner frame on the first keyboard card shows its `16px` inner **`padding`** inside the 3-column CSS Grid (`gap: 20px`).*
+![Live Chrome CSS Grid Overlay and 4-Color Computed Box Model](./screenshots/03-box-model-and-grid-xray.png)
+*Real-time Chrome CSS Grid Overlay + `Computed` Box Model: Left shows Chrome's purple grid track flags (`[1] minmax(275px, 1fr)·278.33px [2]...`) and hatched `20px` gaps; right shows Chrome's 4-color **Box Model** diagram (`margin` orange, `border` yellow, `padding` green, `content` blue)!*
 
 ---
 
@@ -388,8 +385,8 @@ Press **`Ctrl + Shift + M`** to turn on the **Device Toolbar**. Look at the bar 
 
 *(Press **`Ctrl + Shift + M`** again whenever you want normal desktop view back.)*
 
-![Mobile Phone Simulator Responsive View](./screenshots/08-mobile-responsive-view.png)
-*What `Ctrl + Shift + M` (`390 x 844` iPhone viewport) shows: `@media` rules in `styles.css` stack the header controls, hero actions, and catalog cleanly for one-thumb mobile scrolling.*
+![Real-Time Chrome Mobile Device Toolbar Simulator](./screenshots/08-mobile-responsive-view.png)
+*Real-time Chrome Device Toolbar (`Ctrl + Shift + M`): Notice the top simulator bar (`Dimensions: Responsive | 400 x 825 | No throttling`), clickable media-query bars above the phone frame on the left, and live `Elements` + `Styles` docked on the right!*
 
 > **[PAUSE & BREATHE]** Chapters 1–5 covered the entire **Visual / HTML / CSS** half of DevTools! Next up: **JavaScript, APIs, Bugs & Storage** (Chapters 6–9). Take a 2-minute stretch if needed!
 
@@ -474,6 +471,9 @@ Instead of typing `console.log(...)` 50 times while clicking around:
   and click outside the box (or press `Ctrl + Enter`).
 - [ ] Now click **`Add to Cart`** on products on the webpage!
   * **Instant Reward:** That pinned Eye counter ticks `0 -> 1 -> 2 -> 3` **live in real time** like a video-game HUD! *(Click the `✕` next to the Eye expression to remove it anytime.)*
+
+![Real-Time Chrome Console Tab with console.table and Freebie Injection](./screenshots/04-console-table-and-freebie.png)
+*Real-time `Console` tab open on the right: Shows `kineticDebug.help()`, Chrome's sortable `console.table()` of all 9 products (`sku`, `name`, `category`, `priceUSD`, `stock`, `rating`), and the `$0` freebie keycap added to the cart badge (`1`) on the left!*
 
 ---
 
@@ -565,8 +565,8 @@ Click **`Fetch/XHR`**, then click **`↻ Fetch JSON`** on the store page, and cl
 - [ ] **2. Pro Trick — `Copy as fetch`:**
   Right-click `products.json?...` in the Network table -> **`Copy` -> `Copy as fetch`**. Now paste (`Ctrl + V`) into the **Console** and hit `Enter`—you just re-ran that exact HTTP request with all its headers!
 
-![DevTools Lab Drawer and 404 Network Trigger](./screenshots/05-devtools-lab-and-404.png)
-*Opening **`DevTools Lab [8]`** and clicking **`Trigger 404 Error`** under Mission 04 fires a broken API request (`deprecated-vip-inventory.json`) so you can inspect a real red `404 Not Found` row in **`Network -> Fetch/XHR`**!*
+![Real-Time Chrome Network Fetch/XHR Panel Inspecting 404 Error and Custom Headers](./screenshots/05-devtools-lab-and-404.png)
+*Real-time `Network -> Fetch/XHR` panel on the right: Shows `products.json`, `cart-telemetry`, and the red **`deprecated-vip-inventory.json` (`404 Not Found`)** row clicked open to `Headers`—revealing `X-DevTools-Secret-Header: Nice catch! Promo code INSPECT25 gives 25% off.` and `Cookie: kinetic_currency=USD`!*
 
 ---
 
@@ -650,8 +650,8 @@ Click the **`Sources`** tab. This is the skill that separates total beginners fr
 - [ ] **1. Activate the Bug:**
   Open **`DevTools Lab [8]`** on `http://127.0.0.1:8080` -> under **Mission 05**, check **`[x] Inject Price Calculation Bug`**. Close the Lab and click **`Add to Cart`** on **Field-75 Keyboard ($229)** and **Dial-DAC R2 ($179)**. Open your Cart—your Total says **`$02291179118`**!
 
-  ![Sources Breakpoint String-Concatenation Price Bug](./screenshots/07-sources-price-bug-mode.png)
-  *What the Mission 05 bug looks like in your cart: Notice **`BUG MODE ACTIVE`** at the top, `Subtotal: $022911791`, `Estimated Tax: NaN_ERR`, and `Total: $02291179118`—caused by `"229"` being a String instead of a Number on `app.js` line 534!*
+  ![Real-Time Chrome Sources Panel Paused on Breakpoint at app.js Line 534](./screenshots/07-sources-price-bug-mode.png)
+  *Real-time `Sources` debugger frozen mid-bug! Left shows Chrome's yellow **`Paused in debugger`** banner and `$02291179118` cart total; right shows the blue breakpoint on **`app.js` line 534**, yellow paused line `536`, `Call Stack`, and **`Scope -> Block`** revealing `unitPrice: "229"` and `lineTotal: "2292"` (Strings instead of Numbers)!*
 - [ ] **2. Arm Your Breakpoint on `app.js` Line 534:**
   Go to **`Sources`** -> press **`Ctrl + P`** -> type `app.js` -> press **`Enter`**. Scroll to **line 534** inside `calculateCartTotals()`:
   ```js
@@ -713,8 +713,8 @@ Look near the top-left sidebar of `Application` and click **`Storage`**.
 - [ ] **3. Edit `Cookies`:**
   Switch the header currency dropdown to **`INR (₹)`** -> watch `kinetic_currency` change to `INR` inside **`Application -> Cookies`**!
 
-![LocalStorage Cart, SessionStorage Recent Views, and Secret Promo Applied](./screenshots/06-cart-promo-and-checkout.png)
-*Browser storage working together: Look at the bottom-left sidebar (`RECENTLY INSPECTED` saved in `sessionStorage`), while the right drawer shows `Workspace Cart` saved in `localStorage["kinetic_cart"]` with the DOM-discovered **`INSPECT25` (-$102.00)** promo applied!*
+![Real-Time Chrome Application Panel Inspecting LocalStorage Cart JSON](./screenshots/06-cart-promo-and-checkout.png)
+*Real-time `Application -> Local storage -> http://127.0.0.1:8080` open on the right: `kinetic_cart` is selected showing the live expandable JSON array (`0: {id: "ks-kbd-01"...}`, `1: {id: "ks-aud-03"...}`) matching the `Workspace Cart` (`INSPECT25` `-$102.00`) on the left!*
 
 ---
 
