@@ -1,9 +1,10 @@
 # KINETIC // SUPPLY — E-Commerce Storefront, Browser DevTools & Web Cybersecurity Lab
 
-A vanilla **HTML5, CSS3 (Grid, Flexbox & Custom Properties), ES6+ JavaScript, and Python (`sqlite3` + HMAC JWT)** e-commerce storefront built for hands-on **Browser DevTools** & **OWASP Web/API Cybersecurity** mastery—paired with **two inch-by-inch ADHD-friendly handbooks** and **16 real-time open Chrome DevTools screenshots**:
+A vanilla **HTML5, CSS3 (Grid, Flexbox & Custom Properties), ES6+ JavaScript, and Python (`sqlite3` + HMAC JWT)** e-commerce storefront built for hands-on **Browser DevTools** & **OWASP Web/API Cybersecurity** mastery—paired with **16 real-time open Chrome DevTools screenshots**:
 
-1. **[DEVTOOLS_GUIDE.md](./DEVTOOLS_GUIDE.md)** — Complete 12-chapter Browser DevTools course (`Elements`, `Styles`, `Computed`, `Layout`, `Console`, `Network`, `Sources` Breakpoints, `Application`, `Performance`).
-2. **[CYBER_SECURITY_GUIDE.md](./CYBER_SECURITY_GUIDE.md)** — Complete **8-Topic Red Team vs. Blue Team OWASP Cyber Lab** (`Price Tampering`, `Stored XSS & CSP`, `JWT Forgery & HttpOnly`, `IDOR/BOLA`, `SQL Injection`, `429 Rate Limiting`, `JS Secrets Recon`, and `HTTP Security Headers Grade F -> A+`).
+* **START HERE (Merged All-in-One Visual Guide):** **[COMPLETE_MASTER_GUIDE.md](./COMPLETE_MASTER_GUIDE.md)** — Both guides + all 16 screenshots merged into ONE file with **simple 2-line explanations**, **👀 exact spots to look in every image**, and **🔴 Attack vs. 🟢 Defense POV** on every card!
+* **Deep-Dive DevTools Only:** **[DEVTOOLS_GUIDE.md](./DEVTOOLS_GUIDE.md)** — 12-chapter inch-by-inch DevTools walkthrough.
+* **Deep-Dive Cybersecurity Only:** **[CYBER_SECURITY_GUIDE.md](./CYBER_SECURITY_GUIDE.md)** — 8-topic Red Team vs. Blue Team OWASP Lab.
 
 ## Quick Start
 
