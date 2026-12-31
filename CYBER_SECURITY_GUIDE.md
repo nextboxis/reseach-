@@ -48,6 +48,9 @@ Imagine a grocery store where the cashier doesn't scan the barcode—they just a
   Switch Cyber Lab to **`✅ HARDENED SHIELD`**, tamper a cart item to `$1.00` again, and click **`Authorize & Transmit Order`** while watching **`Network -> Fetch/XHR`**.
   * **Blue Team Win:** `server.py` ignores the price you sent, checks the real price in `data/products.json` by `id`, and slams you with **`HTTP 422 Unprocessable Entity (PRICE_TAMPERING_BLOCKED)`**!
 
+![Defense Proof: HTTP 422 Price Tampering Blocked in Network Preview](./screenshots/17-price-tampering-422-blocked.png)
+*Real-time Blue Team block: Red `✖ orders` (`422`) in `Network -> Preview` displaying `error: "PRICE_TAMPERING_BLOCKED"`!*
+
 ---
 
 ## Topic 02: Stored XSS (Cross-Site Scripting) & CSP Shield
@@ -74,6 +77,9 @@ Imagine a restaurant comment wall where a trickster writes invisible magic comma
   Notice two defenses kick in together:
   1. **Output Encoding (`escapeHTML`):** `<` becomes `&lt;` so `<img ...>` displays harmlessly as plain text instead of becoming a real HTML tag!
   2. **`Content-Security-Policy` (CSP) Header:** Even if a developer forgets to escape HTML somewhere else, `script-src 'self'` tells Chrome itself to block inline `onerror="..."` scripts!
+
+![Defense Proof: Escaped XSS Displayed Safely as Plain Text in Elements](./screenshots/20-xss-hardened-escaped-safe.png)
+*Real-time Blue Team block: Escaped `<img ...>` displays safely as plain text in `Cyber Lab` and `Elements` with zero script execution!*
 
 ---
 
@@ -105,6 +111,9 @@ A **JWT (JSON Web Token)** is a 3-part concert wristband separated by dots: `HEA
   1. Click **`1. Login (Customer)`** -> check **`Application -> Cookies`**: **`HttpOnly` now has a `✓` checkmark**! Now run `cyberDebug.decodeJWT()` in Console—JavaScript is **blind** to it!
   2. Click **`3. Open Admin Vault`** with a forged `alg: "none"` token -> server rejects it with **`HTTP 401 Rejected insecure JWT alg='none' (HS256 required)`**!
 
+![Defense Proof: Hardened JWT Rejecting alg none With HTTP 401](./screenshots/21-jwt-hardened-401-rejected.png)
+*Real-time Blue Team block: Red `✖ vault` (`401`) in `Network -> Preview` rejecting `alg='none'`!*
+
 ---
 
 ## Topic 04: IDOR / BOLA (Snooping Another User's Order Receipt)
@@ -122,6 +131,9 @@ You stay in Hotel Room `#1004`. You walk down the hall to Room `#1001` (the CEO'
   * **Red Team Win:** You just leaked `ceo@kinetic-supply.internal`'s confidential prototype shipment + **`FLAG{IDOR_BOLA_ORDER_LEAKED}`** (`F4`)!
 - [ ] **3. Flip `🟢 HARDENED SHIELD` ON & Try `1001` Again:**
   * **Blue Team Win:** `server.py` checks `order["owner"] == caller` and blocks you with **`HTTP 403 BOLA_IDOR_BLOCKED`**!
+
+![IDOR Attack 200 vs Hardened Shield 403 Block in Network Tab](./screenshots/18-idor-order-1001-vs-403.png)
+*Real-time Attack vs. Defense in `Network`: `1001` (`200 OK` leaked) followed by red `✖ 1001` (`403 Forbidden` blocked)!*
 
 ---
 
@@ -157,6 +169,9 @@ WHERE public_visible = 1 AND sku LIKE '%' OR 1=1 --%'
 - [ ] **3. Flip `🟢 HARDENED SHIELD` ON & Click `Query DB` Again:**
   * **Blue Team Win:** `server.py` uses `WHERE public_visible = 1 AND sku LIKE ?` (**Parameterized Prepared Statement**). SQLite treats `' OR 1=1 --` as literal search characters, safely returning **`count: 0`**!
 
+![Defense Proof: Parameterized SQL Query Blocking SQLi With 0 Rows](./screenshots/19-sqli-hardened-zero-rows.png)
+*Real-time Blue Team block: `Network -> Preview` showing `sku LIKE ?`, `boundParam: "%' OR 1=1 --%"`, and `count: 0`!*
+
 ---
 
 ## Topic 06: Brute-Force Stuffing vs. HTTP `429` Rate Limiting
@@ -190,6 +205,9 @@ Anything sent in HTML or JavaScript runs **on the visitor's own laptop**. Puttin
 
 ![Real-Time Chrome Sources Global Search Finding Hardcoded Secret in app.js](./screenshots/16-cyber-sources-secret-recon.png)
 *Real-time recon in `Sources`: Searching `STRIPE_STAGE` with `Ctrl + Shift + F` jumps straight to `LEGACY_PAYMENT_TELEMETRY_CONFIG` in `app.js`, proving why API secrets must live ONLY on the backend server (`.env`), never in browser JavaScript!*
+
+![Live Ctrl+Shift+F Global Search Drawer Highlighting STRIPE_STAGE in app.js](./screenshots/22-sources-global-search-ctrl-shift-f.png)
+*Live `Ctrl + Shift + F` Global Search drawer open at the bottom of `Sources` highlighting `STRIPE_STAGE_SECRET_KEY` on line `1394`!*
 
 ---
 

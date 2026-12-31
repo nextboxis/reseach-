@@ -1,8 +1,8 @@
 # KINETIC // SUPPLY — E-Commerce Storefront, Browser DevTools & Web Cybersecurity Lab
 
-A vanilla **HTML5, CSS3 (Grid, Flexbox & Custom Properties), ES6+ JavaScript, and Python (`sqlite3` + HMAC JWT)** e-commerce storefront built for hands-on **Browser DevTools** & **OWASP Web/API Cybersecurity** mastery—paired with **16 real-time open Chrome DevTools screenshots**:
+A vanilla **HTML5, CSS3 (Grid, Flexbox & Custom Properties), ES6+ JavaScript, and Python (`sqlite3` + HMAC JWT)** e-commerce storefront built for hands-on **Browser DevTools** & **OWASP Web/API Cybersecurity** mastery—paired with **22 real-time open Chrome DevTools screenshots**:
 
-* **START HERE (Merged All-in-One Visual Guide):** **[COMPLETE_MASTER_GUIDE.md](./COMPLETE_MASTER_GUIDE.md)** — Both guides + all 16 screenshots merged into ONE file with **simple 2-line explanations**, **👀 exact spots to look in every image**, and **🔴 Attack vs. 🟢 Defense POV** on every card!
+* **START HERE (Merged All-in-One Visual Guide):** **[COMPLETE_MASTER_GUIDE.md](./COMPLETE_MASTER_GUIDE.md)** — Both guides + all **22 real-time open Chrome DevTools screenshots** merged into ONE file with a strict 6-part ADHD layout (`Picture`, `What Is What`, `Exact Line Number`, `Simple Explanation`, `Detailed Attacker Steps`, and `Simple Defense`)!
 * **Deep-Dive DevTools Only:** **[DEVTOOLS_GUIDE.md](./DEVTOOLS_GUIDE.md)** — 12-chapter inch-by-inch DevTools walkthrough.
 * **Deep-Dive Cybersecurity Only:** **[CYBER_SECURITY_GUIDE.md](./CYBER_SECURITY_GUIDE.md)** — 8-topic Red Team vs. Blue Team OWASP Lab.
 
@@ -30,9 +30,17 @@ Flip the server live between **`🔴 VULNERABLE`** and **`🟢 HARDENED SHIELD`*
 | :---: | :---: |
 | ![JWT Cookies Forgery](./screenshots/13-cyber-jwt-cookies-forged.png) | ![Hardened 429 & CSP Headers](./screenshots/15-cyber-hardened-429-and-headers.png) |
 
-| Hardcoded Client JS Secret Recon (`Sources -> app.js`) |
-| :---: |
-| ![Sources Secret Recon](./screenshots/16-cyber-sources-secret-recon.png) |
+| Hardcoded Client JS Secret Recon (`Ctrl + Shift + F`) | IDOR Order `#1001` (`200` Leak vs. `403` Shield) |
+| :---: | :---: |
+| ![Global Search Secret Recon](./screenshots/22-sources-global-search-ctrl-shift-f.png) | ![IDOR 200 vs 403](./screenshots/18-idor-order-1001-vs-403.png) |
+
+| Price Tampering Shield (`HTTP 422` Blocked) | Parameterized SQLi Shield (`0 Rows` Returned) |
+| :---: | :---: |
+| ![Price Tampering 422](./screenshots/17-price-tampering-422-blocked.png) | ![SQLi Parameterized Shield](./screenshots/19-sqli-hardened-zero-rows.png) |
+
+| Escaped XSS Shield (`Elements` Safe Plain Text) | Hardened JWT Shield (`HTTP 401` Rejected) |
+| :---: | :---: |
+| ![Escaped XSS Shield](./screenshots/20-xss-hardened-escaped-safe.png) | ![JWT 401 Rejected](./screenshots/21-jwt-hardened-401-rejected.png) |
 
 ---
 

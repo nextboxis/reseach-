@@ -316,6 +316,9 @@ When a server trusts the `"price"` sent from the user's browser instead of looki
 - Flip **`🟢 HARDENED SHIELD`** ON and try again -> **`server.py` line 573** ignores the browser price, checks real prices in `products.json`, and blocks with **`HTTP 422`**!
 - **Rule:** Send only `productId` and `qty` from the browser; always look up prices on the server.
 
+![Defense Proof: HTTP 422 Price Tampering Blocked in Network Preview](./screenshots/17-price-tampering-422-blocked.png)
+*Defense proof — look right here: **Center -> red `BLUE TEAM SHIELD (HTTP 422)` alert** | **Right -> `Network -> Preview` on red `✖ orders` showing `error: "PRICE_TAMPERING_BLOCKED"`**.*
+
 ---
 
 ## Card 11: `Performance` & `Rendering` — Paint Flashing & Heavy Loops
@@ -378,6 +381,9 @@ When JavaScript writes user input using `innerHTML` without cleaning `<` and `>`
 - Flip **`🟢 HARDENED SHIELD`** ON -> **`app.js` line 1528** escapes HTML with `escapeHTML()` AND **`server.py` line 195** sends a **`Content-Security-Policy`** header that blocks inline JS!
 - **Rule:** Use `textContent` (or `escapeHTML`), never raw `innerHTML` with user input.
 
+![Defense Proof: Escaped XSS Displayed Safely as Plain Text in Elements](./screenshots/20-xss-hardened-escaped-safe.png)
+*Defense proof — look right here: **Center -> `red_team:` shows `<img src="x" ...>` as harmless plain text (no script ran!)** | **Right -> `Elements` showing safe `#cyber-reviews-box` text divs**.*
+
 ---
 
 ## Card 13: SQL Injection (`' OR 1=1 --`) *(OWASP A03)*
@@ -412,6 +418,9 @@ When the server pastes `q` directly into SQL text, typing a single quote `'` bre
 - Flip **`🟢 HARDENED SHIELD`** ON -> **`server.py` line 377** uses **`?` parameterized queries**, so `' OR 1=1 --` safely returns **`count: 0`**.
 - **Rule:** Never use `f"SELECT ... {user_input}"`—always use `?` placeholders!
 
+![Defense Proof: Parameterized SQL Query Blocking SQLi With 0 Rows](./screenshots/19-sqli-hardened-zero-rows.png)
+*Defense proof — look right here: **Right -> `Network -> Preview` showing `executedSQL: "... sku LIKE ?"`, `boundParam: "%' OR 1=1 --%"`, and `count: 0, results: []`**.*
+
 ---
 
 ## Card 14: JWT Forgery (`alg: "none"`) & `HttpOnly` Cookies *(OWASP A07)*
@@ -445,6 +454,9 @@ If a server forgets to verify the JWT signature (or allows `"alg": "none"`), any
 
 ### 5. Defender View (Simple & Short)
 - Flip **`🟢 HARDENED SHIELD`** ON -> **`server.py` line 164** rejects `alg: "none"` with **`HTTP 401`** AND **line 462** adds **`HttpOnly; SameSite=Strict`** so JS cannot even read the cookie!
+
+![Defense Proof: Hardened JWT Rejecting alg none With HTTP 401](./screenshots/21-jwt-hardened-401-rejected.png)
+*Defense proof — look right here: **Center -> `✅ HARDENED SHIELD` + `401 UNAUTHORIZED_JWT`** | **Right -> `Network -> Preview` on red `✖ vault` showing `reason: "Rejected insecure JWT alg='none'"`**.*
 
 ---
 
@@ -502,6 +514,10 @@ Without a rate limit, a 5-line JavaScript loop guesses 50 PINs in 0.2 seconds. W
   - **Step 1:** Click inside DevTools and press **`Ctrl + Shift + F`** (Search all files).
   - **Step 2:** Type **`STRIPE_STAGE`** and press **`Enter`** -> click the match in **`app.js` line `1394`**.
   - **Step 3:** Copy **`FLAG{NEVER_SHIP_SECRETS_IN_JS}`** and paste it into the **Cyber Lab** Verify box (`F7`)!
+
+![Live Ctrl+Shift+F Global Search Finding STRIPE_STAGE Secret in Sources](./screenshots/22-sources-global-search-ctrl-shift-f.png)
+*Look right here: **Bottom-right -> `Search` drawer (`Ctrl + Shift + F`) with `STRIPE_STAGE` typed in**, highlighting line **`1394`** in **`Sources -> app.js`**!*
+
 - **Attack B — IDOR Order Leak (`F4`):**
   - **Step 1:** In **`Cyber Lab -> Topic 04`** (`🔴 VULNERABLE`), change Order ID **`1004`** -> **`1001`** and click **`GET /api/orders/{id}`**.
   - **Step 2:** The CEO's confidential prototype order leaks with **`FLAG{IDOR_BOLA_ORDER_LEAKED}`** (`F4`)!
@@ -509,3 +525,6 @@ Without a rate limit, a 5-line JavaScript loop guesses 50 PINs in 0.2 seconds. W
 ### 5. Defender View (Simple & Short)
 - **Secrets:** Keep all API keys ONLY on the backend server (`.env`), **never** inside frontend `.js` files.
 - **IDOR:** Flip **`🟢 HARDENED SHIELD`** ON -> **`server.py` line `326`** checks `order["owner"] == caller` and blocks `#1001` with **`HTTP 403 Forbidden`**!
+
+![IDOR Attack 200 vs Hardened Shield 403 Block in Network Tab](./screenshots/18-idor-order-1001-vs-403.png)
+*Attack vs. Defense proof — look right here: **Right -> `Network -> Fetch/XHR` showing `1001 (200 OK)` before Shield and red `✖ 1001 (403 Forbidden)` after Shield**!*
