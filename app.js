@@ -900,20 +900,42 @@ async function handleCheckoutSubmit(event) {
 
   // Transmit real POST request so learner can inspect Request Payload in Network tab!
   const t0 = performance.now();
+  let serverOrderRes = null;
+  let serverStatus = 201;
   try {
     const res = await fetch("./api/orders", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(orderPayload)
     });
+    serverStatus = res.status;
     const elapsed = (performance.now() - t0).toFixed(1);
     updateNetworkPill(`POST ${res.status} · ${elapsed}ms`, res.ok || res.status === 501);
+    serverOrderRes = await res.json().catch(() => null);
   } catch (netErr) {
     console.info("[Checkout] Simulated order locally:", netErr.message);
   }
 
+  // CyberSec Topic 01: Hardened Server Rejects Tampered Client Prices (HTTP 422)!
+  if (serverStatus === 422 && serverOrderRes) {
+    errBox.textContent = `BLUE TEAM SHIELD (HTTP 422): ${serverOrderRes.message}`;
+    errBox.hidden = false;
+    console.error("[Blue Team Shield] 422 Price Tampering Blocked:", serverOrderRes);
+    showToast("HTTP 422: Server blocked tampered cart price!");
+    return;
+  }
+
+  let flagBannerHTML = "";
+  if (serverOrderRes && serverOrderRes.flag) {
+    if (typeof window.recordCyberFlag === "function") {
+      window.recordCyberFlag(serverOrderRes.flag);
+    }
+    flagBannerHTML = `<p style="margin:6px 0 0;padding:6px 8px;background:var(--accent-soft);border:1px solid var(--accent);font-family:var(--font-mono);font-size:12px"><strong>RED TEAM PWNED:</strong> Server trusted tampered price! Captured <code>${escapeHTML(serverOrderRes.flag)}</code></p>`;
+  }
+
   console.group(`%c[Order Confirmed] ${orderPayload.orderId}`, "color:#166534;font-weight:bold");
   console.log("Dispatch Payload:", orderPayload);
+  if (serverOrderRes) console.log("Server Response:", serverOrderRes);
   console.table(orderPayload.items);
   console.groupEnd();
 
@@ -921,6 +943,7 @@ async function handleCheckoutSubmit(event) {
   receiptBox.innerHTML = `
     <p class="mono-tag" style="color:var(--status-ok)">DISPATCH AUTHORIZED // ${escapeHTML(orderPayload.orderId)}</p>
     <p style="margin:6px 0"><strong>Thank you, ${escapeHTML(fullName)}!</strong> Your order total of <strong>${formatMoney(totals.total)}</strong> was transmitted. Inspect <strong>Network &rarr; orders</strong> and <strong>Console</strong> to review the JSON payload.</p>
+    ${flagBannerHTML}
   `;
 
   state.cart = [];
@@ -1204,6 +1227,7 @@ function bindEvents() {
   document.getElementById("drawer-backdrop").addEventListener("click", () => {
     setDrawerOpen("cart-drawer", "cart-open-btn", false);
     setDrawerOpen("devtools-lab-drawer", "devtools-lab-btn", false);
+    setDrawerOpen("cyber-lab-drawer", "cyber-lab-btn", false);
   });
 
   // Cart Quantity & Clear & Promo & Checkout
@@ -1355,7 +1379,406 @@ function initStorefront() {
   syncMissionProgressUI();
   registerConsolePlayground();
   bindEvents();
+  initCyberSecurityLab();
   fetchCatalogData("initial-boot");
+}
+
+/* ==========================================================================
+   16. Web Cybersecurity Red vs. Blue Lab (8 OWASP CTF Topics + cyberDebug)
+   ========================================================================== */
+
+// [CYBER MISSION #7 RECON TARGET — NEVER HARDCODE SECRETS IN FRONTEND JS!]
+// Bug hunters use DevTools `Ctrl + Shift + F` across Sources to spot leaked keys:
+const LEGACY_PAYMENT_TELEMETRY_CONFIG = {
+  env: "staging-eu-west",
+  STRIPE_STAGE_SECRET_KEY: "sk_test_51KineticStageLeak9941A",
+  internalWebhookFlag: "FLAG{NEVER_SHIP_SECRETS_IN_JS}"
+};
+
+const CYBER_FLAG_SLOTS = {
+  "FLAG{NEVER_TRUST_CLIENT_PRICES}": { slot: "f1", title: "01: Client Price Tampering" },
+  "FLAG{XSS_DOM_INJECTION_PWNED}": { slot: "f2", title: "02: Stored XSS Injection" },
+  "FLAG{JWT_ADMIN_ROLE_FORGED}": { slot: "f3", title: "03: JWT Admin Role Forgery" },
+  "FLAG{IDOR_BOLA_ORDER_LEAKED}": { slot: "f4", title: "04: IDOR / BOLA Order Leak" },
+  "FLAG{SQLI_PARAMETERIZE_QUERIES}": { slot: "f5", title: "05: SQL Injection Dump" },
+  "FLAG{RATE_LIMIT_YOUR_ENDPOINTS}": { slot: "f6", title: "06: VIP PIN Brute-Force" },
+  ["FLAG{" + "NEVER_SHIP_SECRETS_IN_JS}"]: { slot: "f7", title: "07: Hardcoded JS Secret" },
+  "FLAG{HARDEN_HTTP_SECURITY_HEADERS}": { slot: "f8", title: "08: HTTP Security Headers A+" }
+};
+
+const CYBER_FLAGS_STORAGE_KEY = "kinetic_cyber_flags";
+
+const cyberState = {
+  mode: "vulnerable",
+  capturedFlags: {},
+  forgedBearerToken: null
+};
+
+function b64UrlEncodeStr(str) {
+  return btoa(str).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function b64UrlDecodeStr(seg) {
+  const padded = seg.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((seg.length + 3) % 4);
+  return atob(padded);
+}
+
+function recordCyberFlag(flagStr, showFeedback = true) {
+  const clean = String(flagStr || "").trim();
+  const meta = CYBER_FLAG_SLOTS[clean];
+  const fb = document.getElementById("cyber-flag-feedback");
+  if (!meta) {
+    if (showFeedback && fb) {
+      fb.textContent = `Unknown flag "${clean}". Format looks like FLAG{...}`;
+      fb.className = "promo-feedback is-err";
+    }
+    return false;
+  }
+
+  const isNew = !cyberState.capturedFlags[meta.slot];
+  cyberState.capturedFlags[meta.slot] = clean;
+  writeJSONStorage(localStorage, CYBER_FLAGS_STORAGE_KEY, cyberState.capturedFlags);
+  syncCyberScoreboardUI();
+
+  if (fb && showFeedback) {
+    fb.textContent = `CAPTURED [${meta.slot.toUpperCase()}] — ${meta.title}!`;
+    fb.className = "promo-feedback is-ok";
+  }
+  if (isNew) {
+    console.info(`%c[CTF FLAG CAPTURED]%c ${clean} (${meta.title})`, "background:#166534;color:#fff;font-weight:bold;padding:2px 6px", "color:inherit");
+    showToast(`FLAG CAPTURED: ${meta.title}!`);
+  }
+  return true;
+}
+window.recordCyberFlag = recordCyberFlag;
+
+function syncCyberScoreboardUI() {
+  const count = Object.keys(cyberState.capturedFlags).length;
+  const countEl = document.getElementById("cyber-flag-count");
+  const headerBadge = document.getElementById("cyber-header-badge");
+  if (countEl) countEl.textContent = `${count} / 8`;
+  if (headerBadge) headerBadge.textContent = `${count}/8`;
+
+  document.querySelectorAll("[data-flag-slot]").forEach((chip) => {
+    const slot = chip.getAttribute("data-flag-slot");
+    chip.classList.toggle("is-captured", Boolean(cyberState.capturedFlags[slot]));
+  });
+}
+
+function updateCyberModeUI(mode) {
+  cyberState.mode = mode;
+  const isHard = mode === "hardened";
+
+  const vulnBtn = document.getElementById("cyber-mode-vuln-btn");
+  const hardBtn = document.getElementById("cyber-mode-hard-btn");
+  const desc = document.getElementById("cyber-mode-desc");
+  const headerBtn = document.getElementById("cyber-lab-btn");
+  const dot = document.getElementById("cyber-header-dot");
+
+  if (vulnBtn) vulnBtn.classList.toggle("active-vuln", !isHard);
+  if (hardBtn) hardBtn.classList.toggle("active-hard", isHard);
+  if (headerBtn) headerBtn.classList.toggle("is-hardened", isHard);
+  if (dot) dot.classList.toggle("is-hard", isHard);
+
+  if (desc) {
+    desc.textContent = isHard
+      ? "HARDENED SHIELD ACTIVE: Server enforces SKU prices (422), HTML escaping + CSP, HS256 HttpOnly JWTs, BOLA checks (403), parameterized SQL (?), and 429 rate limits!"
+      : "VULNERABLE MODE ACTIVE: Server trusts client prices, raw innerHTML, unsigned alg:none JWTs, unowned order IDs, raw SQL concatenation, and unlimited PIN bursts!";
+  }
+}
+
+async function setServerSecurityMode(nextMode) {
+  try {
+    const res = await fetch("./api/security/mode", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ mode: nextMode })
+    });
+    const data = await res.json();
+    updateCyberModeUI(data.mode || nextMode);
+    await loadCyberReviews();
+    showToast(nextMode === "hardened" ? "Blue Team HARDENED SHIELD activated!" : "Red Team VULNERABLE MODE activated!");
+  } catch (err) {
+    console.warn("[CyberLab] Could not switch server mode:", err);
+  }
+}
+
+// Global callback triggered when an injected XSS payload runs in Vulnerable Mode!
+window.cyberCaptureXSS = function () {
+  const xssFlag = "FLAG{XSS_DOM_INJECTION_PWNED}";
+  console.warn("[XSS EXECUTED!] Arbitrary JavaScript ran from an unescaped product review!");
+  recordCyberFlag(xssFlag);
+};
+
+async function loadCyberReviews() {
+  const box = document.getElementById("cyber-reviews-box");
+  if (!box) return;
+  try {
+    const res = await fetch("./api/reviews?productId=ks-kbd-01");
+    const data = await res.json();
+    const reviews = data.reviews || [];
+
+    if (cyberState.mode === "vulnerable") {
+      // INTENTIONALLY VULNERABLE DOM SINK (`innerHTML` without escaping `r.comment`)
+      box.innerHTML = reviews
+        .map((r) => `<div class="review-entry"><strong>${escapeHTML(r.author)}:</strong> ${r.comment}</div>`)
+        .join("");
+    } else {
+      // HARDENED BLUE-TEAM SINK (Escapes all HTML special characters safely!)
+      box.innerHTML = reviews
+        .map((r) => `<div class="review-entry"><strong>${escapeHTML(r.author)}:</strong> ${escapeHTML(r.comment)}</div>`)
+        .join("");
+    }
+  } catch (_) {
+    box.textContent = "Start server.py to test live Stored XSS vs CSP.";
+  }
+}
+
+function showCodeOut(id, objOrStr) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.hidden = false;
+  el.textContent = typeof objOrStr === "string" ? objOrStr : JSON.stringify(objOrStr, null, 2);
+}
+
+function registerCyberConsoleToolkit() {
+  window.cyberDebug = {
+    help() {
+      console.group("%cKINETIC // CYBERSEC LAB — Console Attack & Audit Toolkit", "color:#166534;font-weight:bold;font-size:13px");
+      console.log("cyberDebug.decodeJWT()      -> Read & decode kinetic_jwt cookie header/payload");
+      console.log("cyberDebug.forgeAdminJWT()  -> Craft unsigned alg:'none' admin JWT token");
+      console.log("cyberDebug.bruteForcePin()  -> Run fast 00-49 PIN burst against /api/vip-pin");
+      console.log("cyberDebug.auditHeaders()   -> Inspect live HTTP security response headers");
+      console.log("cyberDebug.resetFlags()     -> Reset captured CTF flags to 0/8");
+      console.groupEnd();
+      return "CyberSec Console Toolkit ready!";
+    },
+    decodeJWT() {
+      const raw = getCookie("kinetic_jwt") || cyberState.forgedBearerToken;
+      if (!raw) {
+        console.warn("No kinetic_jwt visible to document.cookie! (Did you login, or is HttpOnly blocking JS access in Hardened Mode?)");
+        return null;
+      }
+      const [h, p, s] = raw.split(".");
+      const decoded = {
+        header: JSON.parse(b64UrlDecodeStr(h)),
+        payload: JSON.parse(b64UrlDecodeStr(p)),
+        signature: s || "(EMPTY — UNSIGNED!)"
+      };
+      console.table(decoded.payload);
+      return decoded;
+    },
+    forgeAdminJWT() {
+      const forgedHeader = b64UrlEncodeStr(JSON.stringify({ alg: "none", typ: "JWT" }));
+      const forgedPayload = b64UrlEncodeStr(
+        JSON.stringify({ user: "alex_shopper", role: "admin", iat: Math.floor(Date.now() / 1000) })
+      );
+      const forged = `${forgedHeader}.${forgedPayload}.`;
+      cyberState.forgedBearerToken = forged;
+      document.cookie = `kinetic_jwt=${forged}; path=/; SameSite=Lax`;
+      console.warn("[Red Team] Forged alg:'none' admin JWT:", forged);
+      return forged;
+    },
+    async bruteForcePin() {
+      console.info("[Brute-Force] Testing 2-digit VIP PINs 00..49 against POST /api/vip-pin...");
+      for (let i = 0; i < 50; i++) {
+        const pin = String(i).padStart(2, "0");
+        const res = await fetch("./api/vip-pin", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ pin })
+        });
+        const data = await res.json();
+        if (res.status === 200 && data.flag) {
+          recordCyberFlag(data.flag);
+          showCodeOut("cyber-pin-output", { attempt: i + 1, crackedPin: pin, response: data });
+          return data;
+        }
+        if (res.status === 429) {
+          console.error(`[Blue Team Shield] HTTP 429 Rate Limit hit on attempt #${i + 1}!`, data);
+          showCodeOut("cyber-pin-output", {
+            blockedAtAttempt: i + 1,
+            httpStatus: 429,
+            retryAfterHeader: res.headers.get("Retry-After"),
+            response: data
+          });
+          return data;
+        }
+      }
+      return "PIN not in 00..49";
+    },
+    async auditHeaders() {
+      const res = await fetch("./api/security/audit-headers");
+      const headerRows = [];
+      for (const key of [
+        "content-security-policy",
+        "x-frame-options",
+        "x-content-type-options",
+        "referrer-policy",
+        "access-control-allow-origin",
+        "x-powered-by"
+      ]) {
+        headerRows.push({ header: key, value: res.headers.get(key) || "(MISSING)" });
+      }
+      console.table(headerRows);
+      const data = await res.json();
+      if (data.flag) recordCyberFlag(data.flag);
+      showCodeOut("cyber-headers-output", data);
+      return data;
+    },
+    resetFlags() {
+      cyberState.capturedFlags = {};
+      localStorage.removeItem(CYBER_FLAGS_STORAGE_KEY);
+      syncCyberScoreboardUI();
+      return "Reset CTF scoreboard to 0 / 8.";
+    }
+  };
+}
+
+async function initCyberSecurityLab() {
+  cyberState.capturedFlags = readJSONStorage(localStorage, CYBER_FLAGS_STORAGE_KEY, {});
+  syncCyberScoreboardUI();
+  registerCyberConsoleToolkit();
+
+  // Sync current server security mode
+  try {
+    const res = await fetch("./api/security/mode");
+    if (res.ok) {
+      const data = await res.json();
+      updateCyberModeUI(data.mode || "vulnerable");
+    }
+  } catch (_) {}
+
+  loadCyberReviews();
+
+  // Open / Close Cyber Lab Drawer
+  document.getElementById("cyber-lab-btn").addEventListener("click", () => {
+    const isOpen = document.getElementById("cyber-lab-drawer").classList.contains("is-open");
+    setDrawerOpen("cyber-lab-drawer", "cyber-lab-btn", !isOpen);
+  });
+  document.getElementById("cyber-close-btn").addEventListener("click", () => {
+    setDrawerOpen("cyber-lab-drawer", "cyber-lab-btn", false);
+  });
+
+  // Master Mode Toggle
+  document.getElementById("cyber-mode-vuln-btn").addEventListener("click", () => setServerSecurityMode("vulnerable"));
+  document.getElementById("cyber-mode-hard-btn").addEventListener("click", () => setServerSecurityMode("hardened"));
+
+  // Manual Flag Submit Form
+  document.getElementById("cyber-flag-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const input = document.getElementById("cyber-flag-input");
+    if (recordCyberFlag(input.value, true)) {
+      input.value = "";
+    }
+  });
+
+  // Topic 01: Quick-Tamper Cart Item to $1.00 in LocalStorage
+  document.getElementById("cyber-tamper-cart-btn").addEventListener("click", () => {
+    if (state.cart.length === 0) {
+      addToCart("ks-kbd-01");
+    }
+    state.cart[0].price = 1.0;
+    writeJSONStorage(localStorage, STORAGE_KEYS.CART, state.cart);
+    renderCart(true);
+    setDrawerOpen("cart-drawer", "cart-open-btn", true);
+    document.getElementById("checkout-form").hidden = false;
+    showToast("Tampered cart item to $1.00 in LocalStorage! Fill Checkout to test server.");
+  });
+
+  // Topic 02: Stored XSS Reviews
+  document.getElementById("cyber-xss-prefill-btn").addEventListener("click", () => {
+    document.getElementById("cyber-xss-input").value = '<img src="x" onerror="window.cyberCaptureXSS()"> Great keyboard!';
+  });
+
+  document.getElementById("cyber-xss-post-btn").addEventListener("click", async () => {
+    const input = document.getElementById("cyber-xss-input");
+    const comment = input.value.trim();
+    if (!comment) return;
+    await fetch("./api/reviews", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ productId: "ks-kbd-01", author: "red_team", comment })
+    });
+    input.value = "";
+    await loadCyberReviews();
+  });
+
+  // Topic 03: JWT Login, Forgery & Admin Vault
+  document.getElementById("cyber-jwt-login-btn").addEventListener("click", async () => {
+    cyberState.forgedBearerToken = null;
+    const res = await fetch("./api/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username: "alex_shopper" })
+    });
+    const data = await res.json();
+    showCodeOut("cyber-jwt-output", data);
+    showToast(data.httpOnlyCookie ? "Logged in (HttpOnly JWT set)" : "Logged in (inspect kinetic_jwt cookie!)");
+  });
+
+  document.getElementById("cyber-jwt-forge-btn").addEventListener("click", () => {
+    const forged = window.cyberDebug.forgeAdminJWT();
+    showCodeOut("cyber-jwt-output", {
+      action: "FORGED_ADMIN_JWT",
+      header: { alg: "none", typ: "JWT" },
+      payload: { user: "alex_shopper", role: "admin" },
+      token: forged,
+      nextStep: "Click '3. Open Admin Vault' to send this forged token!"
+    });
+    showToast("Forged alg:'none' admin JWT!");
+  });
+
+  document.getElementById("cyber-jwt-vault-btn").addEventListener("click", async () => {
+    const headers = {};
+    if (cyberState.forgedBearerToken) {
+      headers.Authorization = `Bearer ${cyberState.forgedBearerToken}`;
+    }
+    const res = await fetch("./api/admin/vault", { headers });
+    const data = await res.json();
+    updateNetworkPill(`GET ${res.status} VAULT`, res.ok);
+    if (data.flag) recordCyberFlag(data.flag);
+    showCodeOut("cyber-jwt-output", { httpStatus: res.status, ...data });
+  });
+
+  // Topic 04: IDOR Order Lookup
+  document.getElementById("cyber-idor-btn").addEventListener("click", async () => {
+    const id = document.getElementById("cyber-idor-input").value.trim() || "1004";
+    const res = await fetch(`./api/orders/${encodeURIComponent(id)}`);
+    const data = await res.json();
+    updateNetworkPill(`GET ${res.status} ORDER`, res.ok);
+    const rawStr = JSON.stringify(data);
+    if (rawStr.includes("FLAG{IDOR_BOLA_ORDER_LEAKED}")) {
+      recordCyberFlag("FLAG{IDOR_BOLA_ORDER_LEAKED}");
+    }
+    showCodeOut("cyber-idor-output", { httpStatus: res.status, ...data });
+  });
+
+  // Topic 05: SQL Injection Warehouse Search
+  document.getElementById("cyber-sqli-prefill-btn").addEventListener("click", () => {
+    document.getElementById("cyber-sqli-input").value = "' OR 1=1 --";
+  });
+
+  document.getElementById("cyber-sqli-btn").addEventListener("click", async () => {
+    const q = document.getElementById("cyber-sqli-input").value;
+    const res = await fetch(`./api/warehouse/search?q=${encodeURIComponent(q)}`);
+    const data = await res.json();
+    updateNetworkPill(`GET ${res.status} SQL`, res.ok);
+    if (JSON.stringify(data).includes("FLAG{SQLI_PARAMETERIZE_QUERIES}")) {
+      recordCyberFlag("FLAG{SQLI_PARAMETERIZE_QUERIES}");
+    }
+    showCodeOut("cyber-sqli-output", { httpStatus: res.status, ...data });
+  });
+
+  // Topic 06: 50-PIN Brute-Force Burst vs 429 Rate Limit
+  document.getElementById("cyber-pin-burst-btn").addEventListener("click", () => {
+    window.cyberDebug.bruteForcePin();
+  });
+
+  // Topic 08: HTTP Security Headers & CORS Audit
+  document.getElementById("cyber-headers-btn").addEventListener("click", () => {
+    window.cyberDebug.auditHeaders();
+  });
 }
 
 document.addEventListener("DOMContentLoaded", initStorefront);

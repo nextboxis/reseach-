@@ -1757,3 +1757,202 @@ fieldset .sidebar-title {
     scroll-behavior: auto !important;
   }
 }
+
+/* ==========================================================================
+   Web Cybersecurity Red vs. Blue Lab Drawer & CTF Scoreboard
+   ========================================================================== */
+.btn-cyber {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 11px;
+  background: var(--bg-surface);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.btn-cyber:hover {
+  background: var(--accent-soft);
+}
+
+.btn-cyber.is-hardened {
+  border-color: var(--status-ok);
+}
+
+.cyber-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.cyber-dot.is-hard {
+  background: var(--status-ok);
+}
+
+.cyber-pill {
+  padding: 1px 5px;
+  border-radius: 2px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  font-size: 11px;
+}
+
+.cyber-drawer {
+  width: min(530px, 100vw);
+}
+
+.cyber-shield-bar {
+  padding: 12px 20px;
+  background: var(--bg-canvas);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.shield-toggle-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.shield-mode-btn {
+  padding: 8px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.shield-mode-btn.active-vuln {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.shield-mode-btn.active-hard {
+  background: var(--status-ok);
+  border-color: var(--status-ok);
+  color: #fff;
+}
+
+.cyber-mode-caption {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.cyber-scoreboard {
+  padding: 12px 20px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.scoreboard-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.flag-pills-row {
+  display: flex;
+  gap: 4px;
+}
+
+.flag-chip {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 20px;
+  border: 1px solid var(--border-color);
+  border-radius: 2px;
+  background: var(--bg-canvas);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.flag-chip.is-captured {
+  background: var(--status-ok);
+  border-color: var(--status-ok);
+  color: #fff;
+}
+
+.flag-submit-row {
+  display: flex;
+  gap: 8px;
+}
+
+.flag-submit-row input {
+  flex: 1;
+  padding: 6px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.cyber-inline-form {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.cyber-inline-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 9px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.cyber-terminal-box {
+  margin-top: 8px;
+  padding: 8px 10px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  max-height: 130px;
+  overflow-y: auto;
+}
+
+.review-entry {
+  padding: 5px 0;
+  border-bottom: 1px dashed var(--border-color);
+}
+.review-entry:last-child {
+  border-bottom: none;
+}
+
+.cyber-code-out {
+  margin: 8px 0 0;
+  padding: 9px 11px;
+  background: #121418;
+  color: #E5E7EB;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 175px;
+  overflow-y: auto;
+}

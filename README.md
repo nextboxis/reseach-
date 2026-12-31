@@ -1,6 +1,9 @@
-# KINETIC // SUPPLY — E-Commerce Storefront & Browser DevTools Sandbox
+# KINETIC // SUPPLY — E-Commerce Storefront, Browser DevTools & Web Cybersecurity Lab
 
-A vanilla **HTML5, CSS3 (Grid, Flexbox & Custom Properties), and ES6+ JavaScript** e-commerce storefront built specifically for hands-on **Browser DevTools** learning—paired with a **[Complete Inch-by-Inch ADHD-Friendly DevTools Guide](./DEVTOOLS_GUIDE.md)** featuring **11 real-time open Chrome DevTools screenshots**.
+A vanilla **HTML5, CSS3 (Grid, Flexbox & Custom Properties), ES6+ JavaScript, and Python (`sqlite3` + HMAC JWT)** e-commerce storefront built for hands-on **Browser DevTools** & **OWASP Web/API Cybersecurity** mastery—paired with **two inch-by-inch ADHD-friendly handbooks** and **16 real-time open Chrome DevTools screenshots**:
+
+1. **[DEVTOOLS_GUIDE.md](./DEVTOOLS_GUIDE.md)** — Complete 12-chapter Browser DevTools course (`Elements`, `Styles`, `Computed`, `Layout`, `Console`, `Network`, `Sources` Breakpoints, `Application`, `Performance`).
+2. **[CYBER_SECURITY_GUIDE.md](./CYBER_SECURITY_GUIDE.md)** — Complete **8-Topic Red Team vs. Blue Team OWASP Cyber Lab** (`Price Tampering`, `Stored XSS & CSP`, `JWT Forgery & HttpOnly`, `IDOR/BOLA`, `SQL Injection`, `429 Rate Limiting`, `JS Secrets Recon`, and `HTTP Security Headers Grade F -> A+`).
 
 ## Quick Start
 
@@ -8,13 +11,31 @@ A vanilla **HTML5, CSS3 (Grid, Flexbox & Custom Properties), and ES6+ JavaScript
 python3 server.py 8080
 ```
 
-Open **`http://127.0.0.1:8080`** in Chrome/Chromium and press **`F12`** (`Ctrl+Shift+I` / `Cmd+Option+I`).
+Open **`http://127.0.0.1:8080`** in Chrome/Chromium, press **`F12`**, and open either **`DevTools Lab [8]`** or **`Cyber Lab [0/8]`** in the header!
 
 ![KINETIC // SUPPLY with Live Chrome DevTools Open](./screenshots/01-storefront-overview.png)
 
 ---
 
-## Start Learning: [DEVTOOLS_GUIDE.md](./DEVTOOLS_GUIDE.md) (11 Real-Time Open-DevTools Visuals)
+## Level 2: [CYBER_SECURITY_GUIDE.md](./CYBER_SECURITY_GUIDE.md) (Red Team Attack vs. Blue Team Shield)
+
+Flip the server live between **`🔴 VULNERABLE`** and **`🟢 HARDENED SHIELD`** to exploit 8 real OWASP flaws in Chrome DevTools, capture all `8/8` CTF flags (`F1`–`F8`), and verify every defense:
+
+| Stored XSS (`Console` Execution & Flag `F2`) | SQL Injection (`' OR 1=1 --` in `Network -> Preview`) |
+| :---: | :---: |
+| ![Stored XSS in Console](./screenshots/14-cyber-xss-console-executed.png) | ![SQL Injection in Network](./screenshots/12-cyber-lab-sqli-network.png) |
+
+| JWT `alg:none` Forgery (`login` -> `vault` `200 OK`) | Hardened Shield (`HTTP 429` + `CSP` Grade `A+` Headers) |
+| :---: | :---: |
+| ![JWT Cookies Forgery](./screenshots/13-cyber-jwt-cookies-forged.png) | ![Hardened 429 & CSP Headers](./screenshots/15-cyber-hardened-429-and-headers.png) |
+
+| Hardcoded Client JS Secret Recon (`Sources -> app.js`) |
+| :---: |
+| ![Sources Secret Recon](./screenshots/16-cyber-sources-secret-recon.png) |
+
+---
+
+## Level 1: [DEVTOOLS_GUIDE.md](./DEVTOOLS_GUIDE.md) (11 Real-Time Open-DevTools Visuals)
 
 Every chapter in **[DEVTOOLS_GUIDE.md](./DEVTOOLS_GUIDE.md)** breaks down Chrome DevTools inch by inch in easy English with `- [ ]` ADHD-friendly checklists and real-time screenshots of Chrome DevTools docked open beside the live store:
 
@@ -43,8 +64,9 @@ Every chapter in **[DEVTOOLS_GUIDE.md](./DEVTOOLS_GUIDE.md)** breaks down Chrome
 ## Project Files
 
 - **[DEVTOOLS_GUIDE.md](./DEVTOOLS_GUIDE.md)** — Full 12-chapter inch-by-inch Browser DevTools course in simple English for ADHD learners.
-- **[index.html](./index.html)** — Semantic HTML5 storefront, Quick-View `<dialog>`, slide-over Cart, hidden comment secrets, and interactive **8-Mission DevTools Lab** drawer.
-- **[styles.css](./styles.css)** — CSS Custom Properties (`:root` & `[data-theme="dark"]`), CSS Grid catalog, Flexbox controls, Box-Model X-Ray toggle, and responsive `@media` rules.
-- **[app.js](./app.js)** — Live `fetch()` API calls, filtering/sorting, cart math, promo codes, `localStorage` / `sessionStorage` / `document.cookie` persistence, `window.kineticDebug` Console helpers, and toggleable **Bug Mode** (`calculateCartTotals()`).
+- **[CYBER_SECURITY_GUIDE.md](./CYBER_SECURITY_GUIDE.md)** — Full 8-topic Red Team vs. Blue Team OWASP Web & API Cybersecurity guide with live Chrome DevTools walkthroughs.
+- **[index.html](./index.html)** — Semantic HTML5 storefront, Quick-View `<dialog>`, slide-over Cart, **8-Mission DevTools Lab**, and **8-Flag Web Cybersecurity Lab**.
+- **[styles.css](./styles.css)** — CSS Custom Properties (`:root` & `[data-theme="dark"]`), CSS Grid catalog, Flexbox controls, Box-Model X-Ray toggle, CyberSec Shield styling, and responsive `@media` rules.
+- **[app.js](./app.js)** — Live `fetch()` API calls, filtering/sorting, cart math, promo codes, storage persistence, `window.kineticDebug` & `window.cyberDebug` Console toolkits, CTF flag scoreboard, and toggleable Bug Mode.
 - **[data/products.json](./data/products.json)** & **[data/promos.json](./data/promos.json)** — JSON endpoints fetched over HTTP.
-- **[server.py](./server.py)** — Local Python HTTP server returning `GET 200`, `POST 201`, custom `X-DevTools-Secret-Header` headers, and `GET 404` JSON errors.
+- **[server.py](./server.py)** — Local Python HTTP server (`sqlite3`, HMAC-SHA256 JWTs, `HttpOnly` cookies, BOLA ownership checks, `429` sliding-window rate limiter, and toggleable `CSP`/`X-Frame-Options` security headers).

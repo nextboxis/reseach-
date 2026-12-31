@@ -121,6 +121,19 @@
 
         <button
           type="button"
+          id="cyber-lab-btn"
+          class="btn-cyber"
+          aria-expanded="false"
+          aria-controls="cyber-lab-drawer"
+          title="Open Red Team vs. Blue Team Web Cybersecurity Lab (8 CTF Flags)"
+        >
+          <span id="cyber-header-dot" class="cyber-dot is-vuln" aria-hidden="true"></span>
+          <span>Cyber Lab</span>
+          <span id="cyber-header-badge" class="cyber-pill">0/8</span>
+        </button>
+
+        <button
+          type="button"
           id="cart-open-btn"
           class="btn-cart"
           aria-expanded="false"
@@ -599,6 +612,174 @@
         <div class="mission-actions">
           <button type="button" id="lab-perf-mark-btn" class="btn btn-sm btn-outline">Run 25x Render Benchmark</button>
         </div>
+      </article>
+    </div>
+  </aside>
+
+  <!-- Interactive Web Cybersecurity Red vs. Blue Lab Drawer (8 OWASP CTF Topics) -->
+  <aside id="cyber-lab-drawer" class="drawer cyber-drawer" aria-label="Web Cybersecurity Lab" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <span class="mono-tag">RED TEAM ATTACK vs. BLUE TEAM SHIELD</span>
+        <h2 class="drawer-title">Web Cybersecurity &amp; OWASP Lab</h2>
+      </div>
+      <button type="button" id="cyber-close-btn" class="icon-btn" aria-label="Close Cybersecurity Lab">&times;</button>
+    </div>
+
+    <!-- Master Vulnerable vs. Hardened Shield Mode Switch -->
+    <div class="cyber-shield-bar">
+      <div class="shield-toggle-row" role="group" aria-label="Server Security Posture">
+        <button type="button" id="cyber-mode-vuln-btn" class="shield-mode-btn active-vuln">
+          &#9888; VULNERABLE (Attack)
+        </button>
+        <button type="button" id="cyber-mode-hard-btn" class="shield-mode-btn">
+          &#9989; HARDENED SHIELD (Defend)
+        </button>
+      </div>
+      <p id="cyber-mode-desc" class="cyber-mode-caption">
+        Server is accepting raw client prices, unsigned JWTs, unescaped HTML, &amp; raw SQL. Exploit via DevTools!
+      </p>
+    </div>
+
+    <!-- CTF Flag Scoreboard & Manual Flag Submission -->
+    <div class="cyber-scoreboard">
+      <div class="scoreboard-top">
+        <span class="mono-xs">CAPTURED CTF FLAGS: <strong id="cyber-flag-count">0 / 8</strong></span>
+        <div id="cyber-flag-pills" class="flag-pills-row" aria-label="Captured flag badges">
+          <span class="flag-chip" data-flag-slot="f1" title="01: Price Tampering">F1</span>
+          <span class="flag-chip" data-flag-slot="f2" title="02: Stored XSS">F2</span>
+          <span class="flag-chip" data-flag-slot="f3" title="03: JWT Admin Forgery">F3</span>
+          <span class="flag-chip" data-flag-slot="f4" title="04: IDOR Order Leak">F4</span>
+          <span class="flag-chip" data-flag-slot="f5" title="05: SQL Injection">F5</span>
+          <span class="flag-chip" data-flag-slot="f6" title="06: Rate Limit Brute-Force">F6</span>
+          <span class="flag-chip" data-flag-slot="f7" title="07: Leaked JS Secret">F7</span>
+          <span class="flag-chip" data-flag-slot="f8" title="08: Security Headers A+">F8</span>
+        </div>
+      </div>
+      <form id="cyber-flag-form" class="flag-submit-row">
+        <label for="cyber-flag-input" class="sr-only">Submit captured FLAG{...}</label>
+        <input type="text" id="cyber-flag-input" placeholder="Paste FLAG{...} found in DevTools" autocomplete="off">
+        <button type="submit" class="btn btn-sm btn-primary">Verify</button>
+      </form>
+      <p id="cyber-flag-feedback" class="promo-feedback" aria-live="polite"></p>
+    </div>
+
+    <div class="drawer-scroll lab-missions">
+      <!-- Topic 01: Client-Side Price Tampering -->
+      <article class="mission-card">
+        <div class="mission-top">
+          <span class="mono-tag">01 // CLIENT PRICE TAMPERING</span>
+          <span class="mission-panel-tag">Local Storage &amp; POST /api/orders</span>
+        </div>
+        <h3>Buy a $229 Keyboard for $1.00</h3>
+        <p>Add an item to your cart, edit <code>kinetic_cart</code> price to <code>1</code> in <strong>Application &rarr; Local Storage</strong> (or click Quick-Tamper below), then complete Checkout! Watch <strong>Vulnerable</strong> issue a flag (`201`) while <strong>Hardened</strong> blocks with <code>422 PRICE_TAMPERING_BLOCKED</code>.</p>
+        <div class="mission-actions">
+          <button type="button" id="cyber-tamper-cart-btn" class="btn btn-sm btn-outline">Tamper Cart Item to $1.00</button>
+        </div>
+      </article>
+
+      <!-- Topic 02: Stored XSS vs Escaping & CSP -->
+      <article class="mission-card">
+        <div class="mission-top">
+          <span class="mono-tag">02 // XSS (CROSS-SITE SCRIPTING) &amp; CSP</span>
+          <span class="mission-panel-tag">Elements &amp; Console</span>
+        </div>
+        <h3>Inject Executable Script via Product Reviews</h3>
+        <p>In <strong>Vulnerable Mode</strong>, reviews render via raw <code>innerHTML</code>—posting an <code>&lt;img onerror="..."&gt;</code> tag executes JavaScript! Switch to <strong>Hardened Shield</strong> to see HTML escaping + <code>Content-Security-Policy</code> neutralize it.</p>
+        <div class="cyber-inline-form">
+          <label for="cyber-xss-input" class="sr-only">Review comment or XSS payload</label>
+          <input type="text" id="cyber-xss-input" placeholder="Write review or inject HTML/XSS...">
+          <button type="button" id="cyber-xss-prefill-btn" class="btn btn-sm btn-outline" title="Prefill safe educational XSS probe">Payload</button>
+          <button type="button" id="cyber-xss-post-btn" class="btn btn-sm btn-secondary">Post</button>
+        </div>
+        <div id="cyber-reviews-box" class="cyber-terminal-box" aria-live="polite"></div>
+      </article>
+
+      <!-- Topic 03: JWT Authentication Forgery & HttpOnly Cookies -->
+      <article class="mission-card">
+        <div class="mission-top">
+          <span class="mono-tag">03 // JWT FORGERY &amp; HttpOnly COOKIES</span>
+          <span class="mission-panel-tag">Cookies &amp; Console</span>
+        </div>
+        <h3>Escalate <code>role: "customer"</code> &rarr; <code>"admin"</code></h3>
+        <p>Sign in as Customer to receive a <code>kinetic_jwt</code> cookie. Decode it in Console via <code>cyberDebug.decodeJWT()</code>, forge <code>"role":"admin"</code> (<code>alg:"none"</code>), and unlock <code>/api/admin/vault</code>! In <strong>Hardened Mode</strong>, <code>HttpOnly</code> + HMAC-SHA256 rejects forged tokens with <code>401</code>.</p>
+        <div class="mission-actions">
+          <button type="button" id="cyber-jwt-login-btn" class="btn btn-sm btn-outline">1. Login (Customer)</button>
+          <button type="button" id="cyber-jwt-forge-btn" class="btn btn-sm btn-danger-outline">2. Forge Admin JWT</button>
+          <button type="button" id="cyber-jwt-vault-btn" class="btn btn-sm btn-secondary">3. Open Admin Vault</button>
+        </div>
+        <pre id="cyber-jwt-output" class="cyber-code-out" hidden></pre>
+      </article>
+
+      <!-- Topic 04: IDOR / BOLA Order Receipt Snooping -->
+      <article class="mission-card">
+        <div class="mission-top">
+          <span class="mono-tag">04 // IDOR / BOLA ORDER SNOOPING</span>
+          <span class="mission-panel-tag">Network &rarr; Fetch/XHR</span>
+        </div>
+        <h3>Leak Another User's Confidential Receipt</h3>
+        <p>Your own order ID is <code>1004</code>. Change the ID to <code>1001</code> (or use <em>Copy as fetch</em> in <strong>Network</strong>) to snoop on the CEO's unreleased prototype order! Flip <strong>Hardened Shield</strong> ON to enforce session ownership (<code>403 Forbidden</code>).</p>
+        <div class="cyber-inline-form">
+          <label for="cyber-idor-input" class="sr-only">Order ID to fetch</label>
+          <input type="text" id="cyber-idor-input" value="1004" placeholder="Order ID (e.g. 1004 or 1001)">
+          <button type="button" id="cyber-idor-btn" class="btn btn-sm btn-secondary">GET /api/orders/{id}</button>
+        </div>
+        <pre id="cyber-idor-output" class="cyber-code-out" hidden></pre>
+      </article>
+
+      <!-- Topic 05: SQL Injection vs Parameterized Prepared Statements -->
+      <article class="mission-card">
+        <div class="mission-top">
+          <span class="mono-tag">05 // SQL INJECTION (SQLi) vs PREPARED SQL</span>
+          <span class="mission-panel-tag">Network &rarr; Preview</span>
+        </div>
+        <h3>Dump Classified Warehouse Rows From SQLite</h3>
+        <p>Search warehouse stock by SKU. In <strong>Vulnerable Mode</strong>, string-concatenated SQL lets <code>' OR 1=1 --</code> bypass <code>WHERE public_visible = 1</code>! In <strong>Hardened Mode</strong>, parameterized <code>?</code> placeholders treat the payload as harmless literal text.</p>
+        <div class="cyber-inline-form">
+          <label for="cyber-sqli-input" class="sr-only">Warehouse SKU query</label>
+          <input type="text" id="cyber-sqli-input" value="KS-75" placeholder="SKU or SQLi payload...">
+          <button type="button" id="cyber-sqli-prefill-btn" class="btn btn-sm btn-outline">' OR 1=1 --</button>
+          <button type="button" id="cyber-sqli-btn" class="btn btn-sm btn-secondary">Query DB</button>
+        </div>
+        <pre id="cyber-sqli-output" class="cyber-code-out" hidden></pre>
+      </article>
+
+      <!-- Topic 06: Brute-Force Stuffing vs 429 Rate Limiting -->
+      <article class="mission-card">
+        <div class="mission-top">
+          <span class="mono-tag">06 // BRUTE-FORCE vs HTTP 429 RATE LIMIT</span>
+          <span class="mission-panel-tag">Console &amp; Network 429</span>
+        </div>
+        <h3>Crack the 2-Digit VIP PIN (`/api/vip-pin`)</h3>
+        <p>Fire a rapid automated PIN burst (<code>00</code>–<code>49</code>) or run <code>cyberDebug.bruteForcePin()</code> in Console. <strong>Vulnerable Mode</strong> lets you test unlimited guesses in 200ms; <strong>Hardened Shield</strong> throttles after 5 attempts with <code>HTTP 429 Too Many Requests</code> &amp; <code>Retry-After: 15</code>!</p>
+        <div class="mission-actions">
+          <button type="button" id="cyber-pin-burst-btn" class="btn btn-sm btn-danger-outline">Run 50-PIN Brute-Force Burst</button>
+        </div>
+        <pre id="cyber-pin-output" class="cyber-code-out" hidden></pre>
+      </article>
+
+      <!-- Topic 07: Hardcoded Secrets in Client JS -->
+      <article class="mission-card">
+        <div class="mission-top">
+          <span class="mono-tag">07 // HARDCODED JS SECRETS RECON</span>
+          <span class="mission-panel-tag">Sources &rarr; Ctrl+Shift+F</span>
+        </div>
+        <h3>Hunt Leaked API Keys Inside <code>app.js</code></h3>
+        <p>Frontend JavaScript is public to every visitor! Click inside DevTools, press <kbd>Ctrl+Shift+F</kbd> (Global Search across all loaded files), and search for <code>STRIPE_STAGE</code> or <code>FLAG{</code> to uncover a secret accidentally left in client code, then paste it in the scoreboard above!</p>
+      </article>
+
+      <!-- Topic 08: HTTP Security Headers & CORS Audit -->
+      <article class="mission-card">
+        <div class="mission-top">
+          <span class="mono-tag">08 // SECURITY HEADERS &amp; CORS AUDIT</span>
+          <span class="mission-panel-tag">Network &rarr; Response Headers</span>
+        </div>
+        <h3>Upgrade Server Headers From Grade F &rarr; Grade A+</h3>
+        <p>Scan live HTTP response headers below (and inspect them in <strong>Network &rarr; Headers</strong>). Notice wildcard CORS &amp; missing CSP in <strong>Vulnerable Mode (Grade F)</strong>, then flip <strong>Hardened Shield ON</strong> and scan again to verify CSP, <code>X-Frame-Options: DENY</code>, &amp; <code>nosniff</code>!</p>
+        <div class="mission-actions">
+          <button type="button" id="cyber-headers-btn" class="btn btn-sm btn-secondary">Scan HTTP Security Headers</button>
+        </div>
+        <pre id="cyber-headers-output" class="cyber-code-out" hidden></pre>
       </article>
     </div>
   </aside>
